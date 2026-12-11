@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796953906617,
+      "tag": "0000_restore_actes_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796960290906,
+      "tag": "0001_station_customer_sms_reports",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796977020864,
+      "tag": "0002_catalog_remote_sync",
+      "breakpoints": true
+    }
+  ]
+}

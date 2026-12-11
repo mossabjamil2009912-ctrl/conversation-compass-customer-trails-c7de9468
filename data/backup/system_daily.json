@@ -1,0 +1,23 @@
+[
+ {
+  "system_id": "67946c60-bff9-4c41-8a9e-957397061fb7",
+  "day": "2026-07-29",
+  "pv_kwh": 0,
+  "expected_kwh": 380,
+  "empty_at": "2026-07-29T15:41:55.388+00:00"
+ },
+ {
+  "system_id": "573cfb1c-bd9d-417e-80e8-20203bfff0e7",
+  "day": "2026-07-29",
+  "pv_kwh": 0,
+  "expected_kwh": 380,
+  "empty_at": "2026-07-29T15:41:55.388+00:00"
+ },
+ {
+  "system_id": "667af24a-6de6-4916-88fc-b1447798adec",
+  "day": "2026-12-11",
+  "pv_kwh": 688.7,
+  "expected_kwh": 2500,
+  "empty_at": null
+ }
+]

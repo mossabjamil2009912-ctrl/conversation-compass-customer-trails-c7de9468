@@ -1,0 +1,10 @@
+ALTER TABLE public.monitored_systems ADD COLUMN sms_alerts boolean NOT NULL DEFAULT false, ADD COLUMN weekly_report boolean NOT NULL DEFAULT false;
+CREATE TABLE public.station_reports (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), system_id uuid NOT NULL REFERENCES public.monitored_systems(id) ON DELETE CASCADE, week_end date NOT NULL, code text NOT NULL UNIQUE, snapshot jsonb NOT NULL, expires_at timestamptz NOT NULL, created_at timestamptz NOT NULL DEFAULT now(), UNIQUE(system_id,week_end));
+GRANT ALL ON public.station_reports TO service_role;
+ALTER TABLE public.station_reports ENABLE ROW LEVEL SECURITY;
+CREATE INDEX station_reports_system_idx ON public.station_reports(system_id);
+CREATE TABLE public.station_sms (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), system_id uuid NOT NULL REFERENCES public.monitored_systems(id) ON DELETE CASCADE, event_key text NOT NULL UNIQUE, kind text NOT NULL, phone text NOT NULL, body text NOT NULL, status text NOT NULL DEFAULT 'pending', attempts integer NOT NULL DEFAULT 0, error text, next_attempt_at timestamptz NOT NULL DEFAULT now(), created_at timestamptz NOT NULL DEFAULT now());
+GRANT ALL ON public.station_sms TO service_role;
+ALTER TABLE public.station_sms ENABLE ROW LEVEL SECURITY;
+CREATE INDEX station_sms_system_idx ON public.station_sms(system_id);
+CREATE INDEX station_sms_pending_idx ON public.station_sms(status,next_attempt_at);

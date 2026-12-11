@@ -1,0 +1,38 @@
+[
+ {
+  "key": "__t",
+  "value": 0,
+  "updated_at": "2026-11-28T15:30:30.840557+00:00",
+  "text_value": null
+ },
+ {
+  "key": "header_image",
+  "value": 0,
+  "updated_at": "2026-11-22T03:39:26.574+00:00",
+  "text_value": "{\"path\": \"header-image/1795318766194.jpg\", \"v\": \"1795318766194\", \"mime\": \"image/jpeg\"}"
+ },
+ {
+  "key": "kwh_price",
+  "value": 290,
+  "updated_at": "2026-11-28T18:14:30.662+00:00",
+  "text_value": null
+ },
+ {
+  "key": "formulas",
+  "value": 0,
+  "updated_at": "2026-11-30T00:19:28.689602+00:00",
+  "text_value": "{\"dod\": 1, \"sun\": 5.5, \"days\": 30, \"mode\": \"eq\", \"m1Kwh\": 4.74, \"m5Kwh\": 15.68, \"night\": {\"30\": 30, \"50\": 50, \"70\": 70}, \"pvMax\": {\"INV_DEYE_8K_1P\": 12.8, \"INV_DEYE_12K_1P\": 19.2, \"INV_DEYE_12K_3P\": 15.6, \"INV_DEYE_16K_1P\": 25.6, \"INV_DEYE_16K_3P\": 25.6, \"INV_DEYE_20K_3P\": 32, \"INV_DEYE_30K_3P_HV\": 48, \"INV_DEYE_50K_3P_HV\": 80, \"INV_DEYE_80K_3P_HV\": 128, \"INV_DEYE_125K_3P_HV\": 200, \"INV_SOLIS_30K_3P_HV\": 60, \"INV_SOLIS_50K_3P_HV\": 96, \"INV_SOLIS_80K_3P_HV\": 160, \"INV_SOLIS_125K_3P_HV\": 250}, \"batKwh\": 16, \"batTol\": 0, \"cabKwh\": 112.5, \"cabTol\": 5, \"cableM\": 1, \"dcStep\": 2, \"m1dKwh\": 18.0864, \"panelW\": 720, \"vmaxHV\": 850, \"ebcOver\": 7, \"lvMaxKw\": 20, \"reefKwh\": 7.5, \"acSafety\": 1.25, \"hvMinBat\": 4, \"m1MaxBat\": 23, \"m1MaxKwh\": 109.02000000000001, \"m1MinBat\": 12, \"m5MaxBat\": 20, \"m5MinBat\": 7, \"panelImp\": 17.81, \"panelIsc\": 18.83, \"panelVmp\": 40.45, \"panelVoc\": 48.5, \"pvLimits\": {\"INV_DEYE_8K_1P\": {\"isc\": [60, 60], \"max\": 425, \"min\": 150, \"vdc\": 500, \"amps\": [32, 32], \"inputs\": [2, 2]}, \"INV_DEYE_12K_1P\": {\"isc\": [60, 60, 60], \"max\": 425, \"min\": 150, \"vdc\": 500, \"amps\": [36, 36, 36], \"inputs\": [2, 2, 2]}, \"INV_DEYE_12K_3P\": {\"isc\": [34, 17], \"max\": 650, \"min\": 200, \"vdc\": 800, \"amps\": [26, 13], \"inputs\": [2, 1]}, \"INV_DEYE_16K_1P\": {\"isc\": [60, 60, 60], \"max\": 425, \"min\": 150, \"vdc\": 500, \"amps\": [36, 36, 36], \"inputs\": [2, 2, 2]}, \"INV_DEYE_16K_3P\": {\"isc\": [54, 54], \"max\": 650, \"min\": 160, \"vdc\": 800, \"amps\": [36, 36], \"inputs\": [2, 2]}, \"INV_DEYE_20K_3P\": {\"isc\": [54, 54], \"max\": 650, \"min\": 160, \"vdc\": 800, \"amps\": [36, 36], \"inputs\": [2, 2]}, \"INV_LIPOWER_1_6K\": {\"isc\": [0], \"max\": 500, \"min\": 30, \"vdc\": 500, \"amps\": [14], \"inputs\": [1]}, \"INV_LIPOWER_6_2K\": {\"isc\": [0], \"max\": 500, \"min\": 60, \"vdc\": 500, \"amps\": [27], \"inputs\": [1]}, \"INV_DEYE_30K_3P_HV\": {\"isc\": [55, 55, 55], \"max\": 850, \"min\": 150, \"vdc\": 1000, \"amps\": [36, 36, 36], \"inputs\": [2, 2, 2]}, \"INV_DEYE_50K_3P_HV\": {\"isc\": [55, 55, 55, 55], \"max\": 850, \"min\": 150, \"vdc\": 1000, \"amps\": [36, 36, 36, 36], \"inputs\": [2, 2, 2, 2]}, \"INV_DEYE_80K_3P_HV\": {\"isc\": [54, 54, 54, 54, 54, 54], \"max\": 850, \"min\": 150, \"vdc\": 1000, \"amps\": [36, 36, 36, 36, 36, 36], \"inputs\": [2, 2, 2, 2, 2, 2]}, \"INV_DEYE_125K_3P_HV\": {\"isc\": [63, 63, 63, 63, 63, 63, 63, 63, 63, 63], \"max\": 850, \"min\": 150, \"vdc\": 1000, \"amps\": [42, 42, 42, 42, 42, 42, 42, 42, 42, 42], \"inputs\": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2]}, \"INV_SOLIS_30K_3P_HV\": {\"isc\": [60, 60, 60], \"max\": 850, \"min\": 150, \"vdc\": 1000, \"amps\": [40, 40, 40], \"inputs\": [2, 2, 2]}, \"INV_SOLIS_50K_3P_HV\": {\"isc\": [60, 60, 60, 60], \"max\": 850, \"min\": 150, \"vdc\": 1000, \"amps\": [40, 40, 40, 40], \"inputs\": [2, 2, 2, 2]}, \"INV_SOLIS_80K_3P_HV\": {\"isc\": [60, 60, 60, 60, 60, 60, 60, 60, 60, 60], \"max\": 950, \"min\": 150, \"vdc\": 1000, \"amps\": [40, 40, 40, 40, 40, 40, 40, 40, 40, 40], \"inputs\": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2]}, \"INV_SOLIS_125K_3P_HV\": {\"isc\": [60, 60, 60, 60, 60, 60, 60, 60, 60, 60], \"max\": 950, \"min\": 150, \"vdc\": 1000, \"amps\": [42, 42, 42, 42, 42, 42, 42, 42, 42, 42], \"inputs\": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2]}}, \"pvSafety\": 0.9, \"acSingleV\": 220, \"acTable1P\": [[8, 10], [16, 25]], \"acTable3P\": [[20, 10], [30, 16], [50, 35], [80, 70], [125, 120]], \"comRanges\": {}, \"m1dMaxBat\": 15, \"m1dMinBat\": 6, \"resRanges\": [[1.2], [2.5], [2.5], [3], [3], [5, 7.5], [13], [21], [31.7], [35.6], [55.4], [63.4], [71.3], [83.2], [106.9]], \"vmaxThree\": 650, \"acThreeDiv\": 658, \"coldFactor\": 1, \"dcMaxLines\": 10, \"reefMaxBat\": 10, \"reefMinBat\": 2, \"vmaxSingle\": 425, \"hvBatPerBcu\": 15, \"m1RackSmall\": 13, \"m5RackSmall\": 11, \"presetItems\": {}, \"m5RackMedium\": 16, \"maxInverters\": 5, \"mc4PerString\": 1, \"vmpHotFactor\": 0.85, \"acCablePerInv\": 4, \"vmpColdFactor\": 1.1, \"dcCablePerString\": 30}"
+ },
+ {
+  "key": "frontend_url",
+  "value": 0,
+  "updated_at": "2026-12-01T02:10:37.634+00:00",
+  "text_value": "https://conversation-compass-customer-trails.lovable.app"
+ },
+ {
+  "key": "customer_visibility",
+  "value": 0,
+  "updated_at": "2026-12-09T12:59:47.482+00:00",
+  "text_value": "{\"hidden\":[\"b:→ رجوع\",\"b:Fidus Pro 5.12kWh\",\"p:اختر نوع البطارية:\"]}"
+ }
+]

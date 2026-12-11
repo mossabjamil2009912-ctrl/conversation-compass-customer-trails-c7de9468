@@ -1,0 +1,3 @@
+- Station analytics use arithmetic means of complete measured source samples, never estimated kWh or load coverage. Why: imported power may charge batteries and battery energy origin is unknown.
+- Station reports use vectorFlowPdf and a frozen measured snapshot; prepare FileActions before sharing. Why: sharp Arabic PDFs without new access privileges.
+- Monitoring display units are formatted through station-units.ts without modifying stored readings or chart data. Why: one conversion boundary across station screens and reports preserves measured values.

@@ -1,0 +1,19 @@
+{
+  "name": "ACTES — إدارة العملاء والمبيعات",
+  "short_name": "ACTES",
+  "description": "منصة ACTES لإدارة العملاء والمبيعات: المحادثات، عروض الأسعار، الطلبات والمتابعة.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "portrait",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#1f1f21",
+  "theme_color": "#1f1f21",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }]
+}

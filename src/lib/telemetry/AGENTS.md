@@ -1,0 +1,3 @@
+- Station customer SMS uses a protected contact editor and durable per-alert/per-week outbox with provider idempotency; retries reuse the telemetry schedule. Why: avoid duplicate messages and an extra polling job.
+- Weekly station reports freeze measured daily counters and peak samples behind expiring random capability links, without customer phone fields. Why: no estimated energy or public contact disclosure.
+- Frozen report pages read once through route loader data instead of persistent query snapshots. Why: capability reports must hydrate reliably without retaining private report data in the shared offline cache.

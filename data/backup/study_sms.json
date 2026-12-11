@@ -1,0 +1,167 @@
+[
+ {
+  "id": "c99a79d9-7a68-4023-aca5-840b22dfef7c",
+  "code": "awaux3ce",
+  "phone": "+967773590979",
+  "customer": "سفيان",
+  "status": "sent",
+  "error": null,
+  "created_at": "2026-12-03T23:07:47.22792+00:00",
+  "kind": "pvsyst",
+  "send_after": "2026-12-03T23:10:47.151+00:00"
+ },
+ {
+  "id": "20be0216-a310-4eb9-9599-56b51c64f243",
+  "code": "5b64ndvx",
+  "phone": "+967773590979",
+  "customer": "سفيان",
+  "status": "sent",
+  "error": null,
+  "created_at": "2026-12-03T23:08:04.817307+00:00",
+  "kind": "sld",
+  "send_after": "2026-12-03T23:11:04.738+00:00"
+ },
+ {
+  "id": "be8684de-dccb-4fb3-a435-ad4e7fdf34d3",
+  "code": "q8czapvq",
+  "phone": "+967730483095",
+  "customer": "سفيان جميل",
+  "status": "sent",
+  "error": null,
+  "created_at": "2026-12-04T10:16:47.83738+00:00",
+  "kind": "pvsyst",
+  "send_after": "2026-12-04T10:19:47.76+00:00"
+ },
+ {
+  "id": "7046e3b4-36bf-4b6b-b629-b8a21a6759b8",
+  "code": "sgsw9kgp",
+  "phone": "+967773590979",
+  "customer": "سفيان جميل",
+  "status": "sent",
+  "error": null,
+  "created_at": "2026-12-04T10:27:12.971634+00:00",
+  "kind": "sld",
+  "send_after": "2026-12-04T10:30:12.893+00:00"
+ },
+ {
+  "id": "f8bd3d87-bb0d-4efe-b703-6991c66c7fdf",
+  "code": "ge8dm44w",
+  "phone": "+967778054025",
+  "customer": "Customer",
+  "status": "sent",
+  "error": null,
+  "created_at": "2026-12-05T11:32:51.317195+00:00",
+  "kind": "system",
+  "send_after": null
+ },
+ {
+  "id": "9f6923f8-1754-4315-b771-f729e759d14b",
+  "code": "s43wksj3",
+  "phone": "+967773590979",
+  "customer": "سفيان",
+  "status": "sent",
+  "error": null,
+  "created_at": "2026-12-05T13:35:25.839131+00:00",
+  "kind": "pvsyst",
+  "send_after": "2026-12-05T13:38:25.741+00:00"
+ },
+ {
+  "id": "441998c3-66d8-4aa6-b75b-36b58a02ac75",
+  "code": "wtyuvew9",
+  "phone": "+967773590979",
+  "customer": "Customer",
+  "status": "sent",
+  "error": null,
+  "created_at": "2026-12-05T14:41:36.437567+00:00",
+  "kind": "system",
+  "send_after": null
+ },
+ {
+  "id": "79dd2723-be62-46af-853e-017fccb8369d",
+  "code": "8k3t3nva",
+  "phone": "+967776000126",
+  "customer": "Customer",
+  "status": "sent",
+  "error": null,
+  "created_at": "2026-12-05T18:55:01.557413+00:00",
+  "kind": "system",
+  "send_after": null
+ },
+ {
+  "id": "b2a76a5e-6c24-4984-b655-e9dd6b94b6b4",
+  "code": "w9bgxyez",
+  "phone": "+967773590979",
+  "customer": "Customer",
+  "status": "sent",
+  "error": null,
+  "created_at": "2026-12-06T14:39:52.372237+00:00",
+  "kind": "system",
+  "send_after": null
+ },
+ {
+  "id": "acdfc86e-bb77-4655-b544-411306b84ba5",
+  "code": "4xzuwa55",
+  "phone": "+967773590979",
+  "customer": "Customer",
+  "status": "sent",
+  "error": null,
+  "created_at": "2026-12-06T20:36:01.523947+00:00",
+  "kind": "system",
+  "send_after": null
+ },
+ {
+  "id": "df1b70ed-a7e3-4211-a190-d4a28eadc48a",
+  "code": "jcjzhuvu",
+  "phone": "+967784849233",
+  "customer": "Customer",
+  "status": "sent",
+  "error": null,
+  "created_at": "2026-12-06T21:25:57.055617+00:00",
+  "kind": "system",
+  "send_after": null
+ },
+ {
+  "id": "34dc1c11-363b-473c-a4a5-c9a2ede35b48",
+  "code": "3udaaqbb",
+  "phone": "+967773590979",
+  "customer": "Customer",
+  "status": "sent",
+  "error": null,
+  "created_at": "2026-12-06T21:27:28.247246+00:00",
+  "kind": "system",
+  "send_after": null
+ },
+ {
+  "id": "f5f4ed07-1abd-4933-b37c-5b0d02b13df4",
+  "code": "7pd6kqg9",
+  "phone": "+967773590979",
+  "customer": "Customer",
+  "status": "sent",
+  "error": null,
+  "created_at": "2026-12-06T21:29:45.935805+00:00",
+  "kind": "system",
+  "send_after": null
+ },
+ {
+  "id": "21ecbbd8-95b1-4faa-8aa5-b415f757bd8b",
+  "code": "dm8vse9w",
+  "phone": "+967770777597",
+  "customer": "Customer",
+  "status": "sent",
+  "error": null,
+  "created_at": "2026-12-07T20:19:15.666076+00:00",
+  "kind": "system",
+  "send_after": null
+ },
+ {
+  "id": "48a079ff-5522-4495-bf34-32669918a6a2",
+  "code": "xt93wnyg",
+  "phone": "+967773590979",
+  "customer": "Customer",
+  "status": "pending",
+  "error": null,
+  "created_at": "2026-12-10T02:35:37.280397+00:00",
+  "kind": "pvsyst",
+  "send_after": "2026-12-10T02:38:37.205+00:00"
+ }
+]

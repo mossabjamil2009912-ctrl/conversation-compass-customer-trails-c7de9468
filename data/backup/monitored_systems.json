@@ -1,0 +1,47 @@
+[
+ {
+  "id": "667af24a-6de6-4916-88fc-b1447798adec",
+  "customer_phone": "",
+  "customer_name": "ظمران سنتر (سعوان - صنعاء)",
+  "brand": "solis",
+  "station_id": "1298491919450759480",
+  "serial": "",
+  "expected_daily_kwh": 2500,
+  "tariff_per_kwh": 0,
+  "active": true,
+  "last_seen_at": "2026-12-11T07:46:58.608+00:00",
+  "created_at": "2026-12-11T00:31:18.382027+00:00",
+  "sms_alerts": false,
+  "weekly_report": false
+ },
+ {
+  "id": "ec417585-9a6b-46e8-90af-bf627446bbd1",
+  "customer_phone": "",
+  "customer_name": "Newww",
+  "brand": "deye",
+  "station_id": "63125289",
+  "serial": "",
+  "expected_daily_kwh": 2500,
+  "tariff_per_kwh": 0,
+  "active": true,
+  "last_seen_at": "2026-12-11T07:47:09.934+00:00",
+  "created_at": "2026-12-11T07:39:39.753924+00:00",
+  "sms_alerts": false,
+  "weekly_report": false
+ },
+ {
+  "id": "573cfb1c-bd9d-417e-80e8-20203bfff0e7",
+  "customer_phone": "",
+  "customer_name": "new",
+  "brand": "solis",
+  "station_id": "1298491919450813401",
+  "serial": "",
+  "expected_daily_kwh": 380,
+  "tariff_per_kwh": 0,
+  "active": true,
+  "last_seen_at": "2026-12-11T08:02:09.864+00:00",
+  "created_at": "2026-12-11T05:15:04.37178+00:00",
+  "sms_alerts": false,
+  "weekly_report": false
+ }
+]

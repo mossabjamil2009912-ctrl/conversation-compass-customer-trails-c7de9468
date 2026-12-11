@@ -1,0 +1,18 @@
+{
+  "name": "ACTES خدمة العملاء",
+  "short_name": "ACTES",
+  "description": "خدمة عملاء أكتس: عروض الأسعار والملفات والتواصل.",
+  "id": "/customer",
+  "start_url": "/customer",
+  "scope": "/customer",
+  "display": "standalone",
+  "orientation": "portrait",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#ffffff",
+  "theme_color": "#d71920",
+  "icons": [
+    { "src": "/customer-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/customer-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/customer-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }]
+}

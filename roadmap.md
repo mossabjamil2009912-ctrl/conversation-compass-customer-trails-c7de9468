@@ -1,0 +1,34 @@
+# Roadmap
+- [x] Expand assistant with fresh catalog prices, measured station data, app guidance and scoped quote/order/ticket records; administrator chat verified against real price ($4200 Solis 50), real Zhamran power/fault and linking instructions; anonymous private-data request refused. No write actions or unreturned measurements invented.
+- [x] Set Solis accents to orange (not yellow) and Deye accents to blue in station lists and shared details; 8 monitoring tests passed and real station list/header colors verified at 384px without horizontal overflow; layout and status colors preserved.
+- [x] Reconnect GitHub API after the 07:48 workspace move — connection linked successfully.
+- [x] Give Deye the shared Solis station layout with distinct colors and measured-only readings; 40 tests passed, real empty Deye station tabs and PDF download verified on mobile/desktop, Solis unchanged; device details and unreturned power channels remain unavailable.
+- [x] Reconnect GitHub API after the newest workspace move (03:47 request).
+- [ ] Reconnect n8n after the newest workspace move — blocked: user declined the connection card.
+- [x] Link station customer phones with protected editing, critical SMS and weekly measured reports; 30 tests passed, real protected editor readback and generated report verified on phone/desktop; simulated provider delivery and duplicate prevention checked; Friday 08:11 Yemen schedule configured. No real SMS sent.
+- [ ] Enable live customer station SMS — waiting for publication of the new code and customer phone entries; no real customer numbers supplied.
+- [x] Restore managed 15-minute station poll; production callback verified (anonymous 401, authenticated 200: 2 systems read), list refresh every minute/on close and actual Yemen reading time verified on mobile; 12 tests passed. First timed delivery not yet observed.
+- [x] Remove attention-first station sorting and relative last-contact labels; restore the compact original station counters and daily-production card.
+- [x] Remove station chart «الكل» and display large measured values in mega units across station screens and reports; 26 tests passed and live Zhamran production/year chart verified.
+- [x] Improve station list with measured power/SOC, totals and attention-first ordering; verified real Zhamran list/search on mobile and desktop.
+- [x] Add ACTES station PDF with measured flow, production, environment/income and file sharing; verified real PDF download and share fallback.
+- [x] Add previous-day production comparison and measured-source analysis without inferred load coverage; 30 tests passed and real previous-day line verified.
+- [x] Reconnect GitHub API and n8n in the newly moved workspace (latest request).
+- [ ] Reconnect Firebase Cloud Messaging in the newly moved workspace — blocked: connection card returned connection not found; requires a valid new workspace Firebase connection.
+- [x] Show approved Zhamran location and restore verified administrator monitoring automatically; verified both real administrator and anonymous entry on mobile; 28 tests passed.
+- [x] Simplify energy-flow paths without shadows or arrows; verified moving particles in live Zhamran on mobile/desktop, dark mode and reduced motion; 10 flow tests passed.
+- [x] Improve energy-flow spacing and visible directions; show measured source kW separately from labeled battery charge; verified live Zhamran on mobile/desktop, dark mode and reduced motion (10 flow tests passed).
+- [x] Open «متابعة محطات العملاء» without a password, with read-only station access and protected customer contacts/admin actions.
+- [x] Rename the Zhamran station to «ظمران سنتر (سعوان - صنعاء)» and prefer the saved ACTES name in station views.
+- [x] Reconnect Firebase Cloud Messaging (including web push), GitHub API and n8n afresh after the latest workspace move.
+- [x] Enhanced ACTES energy-flow diagram: devices, live particles, measured-source summary, SOC bands and responsive production cards; verified with live Solis readings on mobile/desktop, dark mode and reduced motion.
+- [x] Export only the user-path source and its local dependencies as a ZIP, excluding customer data and secrets.
+- [x] System monitoring: linking screen, 15-minute readings, «منظومتي» customer screen, alerts, staff list
+- [x] Monitoring: Soliscloud (Solis) API keys present and verified — account returns both stations
+- [ ] Monitoring: enter Solarman (Deye) API keys — waits on the owner
+- [x] Monitoring: opened Zhamran in the preview with live Solis readings and checked every station tab without runtime errors.
+
+- [x] محطات العملاء: محاكاة تدفق الكهرباء أولاً، بطاقات أصغر، تصحيح الخانات، زرّا Solis وDeye
+- [x] Restore into new account: code, data, files, connectors, secrets
+- [ ] Recreate remaining scheduled jobs (study SMS every minute, daily GitHub backup) — outside the current station-monitoring request.
+- [x] Connect GitHub API and n8n in the new workspace

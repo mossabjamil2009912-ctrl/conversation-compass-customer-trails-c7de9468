@@ -10,33 +10,495 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ActsRouteImport } from './routes/acts'
+import { Route as CatalogsRouteImport } from './routes/catalogs'
+import { Route as CustomerRouteImport } from './routes/customer'
+import { Route as EngineersRouteImport } from './routes/engineers'
+import { Route as UserRouteImport } from './routes/user'
+import { Route as ActsIndexRouteImport } from './routes/acts.index'
+import { Route as ActsAddRouteImport } from './routes/acts_.add'
+import { Route as ActsJoinRouteImport } from './routes/acts_.join'
+import { Route as RCodeRouteImport } from './routes/r/$code'
+import { Route as SCodeRouteImport } from './routes/s/$code'
+import { Route as ActsRateTokenRouteImport } from './routes/acts.rate.$token'
+import { Route as ApiPublicActsBridgeRouteImport } from './routes/api/public/acts-bridge'
+import { Route as ApiPublicAppVersionRouteImport } from './routes/api/public/app-version'
+import { Route as ApiPublicBotButtonLockRouteImport } from './routes/api/public/bot-button-lock'
+import { Route as ApiPublicBotCatalogRouteImport } from './routes/api/public/bot-catalog'
+import { Route as ApiPublicBotDiagnoseRouteImport } from './routes/api/public/bot-diagnose'
+import { Route as ApiPublicBotMediaRouteImport } from './routes/api/public/bot-media'
+import { Route as ApiPublicBotMessageRouteImport } from './routes/api/public/bot-message'
+import { Route as ApiPublicBotOrderRouteImport } from './routes/api/public/bot-order'
+import { Route as ApiPublicBotOrderStatusRouteImport } from './routes/api/public/bot-order-status'
+import { Route as ApiPublicBotPausedRouteImport } from './routes/api/public/bot-paused'
+import { Route as ApiPublicBotReportRequestRouteImport } from './routes/api/public/bot-report-request'
+import { Route as ApiPublicBotTicketRouteImport } from './routes/api/public/bot-ticket'
+import { Route as ApiPublicCatalogAssistantRouteImport } from './routes/api/public/catalog-assistant'
+import { Route as ApiPublicCatalogCoverRouteImport } from './routes/api/public/catalog-cover'
+import { Route as ApiPublicCatalogFixQuestionRouteImport } from './routes/api/public/catalog-fix-question'
+import { Route as ApiPublicCrmMediaRouteImport } from './routes/api/public/crm-media'
+import { Route as ApiPublicCustomerLinkRouteImport } from './routes/api/public/customer-link'
+import { Route as ApiPublicDesktopAppRouteImport } from './routes/api/public/desktop-app'
+import { Route as ApiPublicHeaderImageRouteImport } from './routes/api/public/header-image'
+import { Route as ApiPublicJobsCatalogSyncRouteImport } from './routes/api/public/jobs/catalog-sync'
+import { Route as ApiPublicJobsGithubBackupRouteImport } from './routes/api/public/jobs/github-backup'
+import { Route as ApiPublicJobsStationWeeklyRouteImport } from './routes/api/public/jobs/station-weekly'
+import { Route as ApiPublicJobsStudySmsRouteImport } from './routes/api/public/jobs/study-sms'
+import { Route as ApiPublicJobsTelemetryPollRouteImport } from './routes/api/public/jobs/telemetry-poll'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ActsRoute = ActsRouteImport.update({
+  id: '/acts',
+  path: '/acts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CatalogsRoute = CatalogsRouteImport.update({
+  id: '/catalogs',
+  path: '/catalogs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CustomerRoute = CustomerRouteImport.update({
+  id: '/customer',
+  path: '/customer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EngineersRoute = EngineersRouteImport.update({
+  id: '/engineers',
+  path: '/engineers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UserRoute = UserRouteImport.update({
+  id: '/user',
+  path: '/user',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ActsIndexRoute = ActsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ActsRoute,
+} as any)
+const ActsAddRoute = ActsAddRouteImport.update({
+  id: '/acts_/add',
+  path: '/acts/add',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ActsJoinRoute = ActsJoinRouteImport.update({
+  id: '/acts_/join',
+  path: '/acts/join',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RCodeRoute = RCodeRouteImport.update({
+  id: '/r/$code',
+  path: '/r/$code',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SCodeRoute = SCodeRouteImport.update({
+  id: '/s/$code',
+  path: '/s/$code',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ActsRateTokenRoute = ActsRateTokenRouteImport.update({
+  id: '/rate/$token',
+  path: '/rate/$token',
+  getParentRoute: () => ActsRoute,
+} as any)
+const ApiPublicActsBridgeRoute = ApiPublicActsBridgeRouteImport.update({
+  id: '/api/public/acts-bridge',
+  path: '/api/public/acts-bridge',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicAppVersionRoute = ApiPublicAppVersionRouteImport.update({
+  id: '/api/public/app-version',
+  path: '/api/public/app-version',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicBotButtonLockRoute = ApiPublicBotButtonLockRouteImport.update({
+  id: '/api/public/bot-button-lock',
+  path: '/api/public/bot-button-lock',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicBotCatalogRoute = ApiPublicBotCatalogRouteImport.update({
+  id: '/api/public/bot-catalog',
+  path: '/api/public/bot-catalog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicBotDiagnoseRoute = ApiPublicBotDiagnoseRouteImport.update({
+  id: '/api/public/bot-diagnose',
+  path: '/api/public/bot-diagnose',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicBotMediaRoute = ApiPublicBotMediaRouteImport.update({
+  id: '/api/public/bot-media',
+  path: '/api/public/bot-media',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicBotMessageRoute = ApiPublicBotMessageRouteImport.update({
+  id: '/api/public/bot-message',
+  path: '/api/public/bot-message',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicBotOrderRoute = ApiPublicBotOrderRouteImport.update({
+  id: '/api/public/bot-order',
+  path: '/api/public/bot-order',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicBotOrderStatusRoute = ApiPublicBotOrderStatusRouteImport.update({
+  id: '/api/public/bot-order-status',
+  path: '/api/public/bot-order-status',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicBotPausedRoute = ApiPublicBotPausedRouteImport.update({
+  id: '/api/public/bot-paused',
+  path: '/api/public/bot-paused',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicBotReportRequestRoute =
+  ApiPublicBotReportRequestRouteImport.update({
+    id: '/api/public/bot-report-request',
+    path: '/api/public/bot-report-request',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicBotTicketRoute = ApiPublicBotTicketRouteImport.update({
+  id: '/api/public/bot-ticket',
+  path: '/api/public/bot-ticket',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicCatalogAssistantRoute =
+  ApiPublicCatalogAssistantRouteImport.update({
+    id: '/api/public/catalog-assistant',
+    path: '/api/public/catalog-assistant',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicCatalogCoverRoute = ApiPublicCatalogCoverRouteImport.update({
+  id: '/api/public/catalog-cover',
+  path: '/api/public/catalog-cover',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicCatalogFixQuestionRoute =
+  ApiPublicCatalogFixQuestionRouteImport.update({
+    id: '/api/public/catalog-fix-question',
+    path: '/api/public/catalog-fix-question',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicCrmMediaRoute = ApiPublicCrmMediaRouteImport.update({
+  id: '/api/public/crm-media',
+  path: '/api/public/crm-media',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicCustomerLinkRoute = ApiPublicCustomerLinkRouteImport.update({
+  id: '/api/public/customer-link',
+  path: '/api/public/customer-link',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicDesktopAppRoute = ApiPublicDesktopAppRouteImport.update({
+  id: '/api/public/desktop-app',
+  path: '/api/public/desktop-app',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicHeaderImageRoute = ApiPublicHeaderImageRouteImport.update({
+  id: '/api/public/header-image',
+  path: '/api/public/header-image',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicJobsCatalogSyncRoute =
+  ApiPublicJobsCatalogSyncRouteImport.update({
+    id: '/api/public/jobs/catalog-sync',
+    path: '/api/public/jobs/catalog-sync',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicJobsGithubBackupRoute =
+  ApiPublicJobsGithubBackupRouteImport.update({
+    id: '/api/public/jobs/github-backup',
+    path: '/api/public/jobs/github-backup',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicJobsStationWeeklyRoute =
+  ApiPublicJobsStationWeeklyRouteImport.update({
+    id: '/api/public/jobs/station-weekly',
+    path: '/api/public/jobs/station-weekly',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicJobsStudySmsRoute = ApiPublicJobsStudySmsRouteImport.update({
+  id: '/api/public/jobs/study-sms',
+  path: '/api/public/jobs/study-sms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicJobsTelemetryPollRoute =
+  ApiPublicJobsTelemetryPollRouteImport.update({
+    id: '/api/public/jobs/telemetry-poll',
+    path: '/api/public/jobs/telemetry-poll',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/acts': typeof ActsRouteWithChildren
+  '/catalogs': typeof CatalogsRoute
+  '/customer': typeof CustomerRoute
+  '/engineers': typeof EngineersRoute
+  '/user': typeof UserRoute
+  '/acts/add': typeof ActsAddRoute
+  '/acts/join': typeof ActsJoinRoute
+  '/r/$code': typeof RCodeRoute
+  '/s/$code': typeof SCodeRoute
+  '/acts/': typeof ActsIndexRoute
+  '/acts/rate/$token': typeof ActsRateTokenRoute
+  '/api/public/acts-bridge': typeof ApiPublicActsBridgeRoute
+  '/api/public/app-version': typeof ApiPublicAppVersionRoute
+  '/api/public/bot-button-lock': typeof ApiPublicBotButtonLockRoute
+  '/api/public/bot-catalog': typeof ApiPublicBotCatalogRoute
+  '/api/public/bot-diagnose': typeof ApiPublicBotDiagnoseRoute
+  '/api/public/bot-media': typeof ApiPublicBotMediaRoute
+  '/api/public/bot-message': typeof ApiPublicBotMessageRoute
+  '/api/public/bot-order': typeof ApiPublicBotOrderRoute
+  '/api/public/bot-order-status': typeof ApiPublicBotOrderStatusRoute
+  '/api/public/bot-paused': typeof ApiPublicBotPausedRoute
+  '/api/public/bot-report-request': typeof ApiPublicBotReportRequestRoute
+  '/api/public/bot-ticket': typeof ApiPublicBotTicketRoute
+  '/api/public/catalog-assistant': typeof ApiPublicCatalogAssistantRoute
+  '/api/public/catalog-cover': typeof ApiPublicCatalogCoverRoute
+  '/api/public/catalog-fix-question': typeof ApiPublicCatalogFixQuestionRoute
+  '/api/public/crm-media': typeof ApiPublicCrmMediaRoute
+  '/api/public/customer-link': typeof ApiPublicCustomerLinkRoute
+  '/api/public/desktop-app': typeof ApiPublicDesktopAppRoute
+  '/api/public/header-image': typeof ApiPublicHeaderImageRoute
+  '/api/public/jobs/catalog-sync': typeof ApiPublicJobsCatalogSyncRoute
+  '/api/public/jobs/github-backup': typeof ApiPublicJobsGithubBackupRoute
+  '/api/public/jobs/station-weekly': typeof ApiPublicJobsStationWeeklyRoute
+  '/api/public/jobs/study-sms': typeof ApiPublicJobsStudySmsRoute
+  '/api/public/jobs/telemetry-poll': typeof ApiPublicJobsTelemetryPollRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/catalogs': typeof CatalogsRoute
+  '/customer': typeof CustomerRoute
+  '/engineers': typeof EngineersRoute
+  '/user': typeof UserRoute
+  '/acts/add': typeof ActsAddRoute
+  '/acts/join': typeof ActsJoinRoute
+  '/r/$code': typeof RCodeRoute
+  '/s/$code': typeof SCodeRoute
+  '/acts': typeof ActsIndexRoute
+  '/acts/rate/$token': typeof ActsRateTokenRoute
+  '/api/public/acts-bridge': typeof ApiPublicActsBridgeRoute
+  '/api/public/app-version': typeof ApiPublicAppVersionRoute
+  '/api/public/bot-button-lock': typeof ApiPublicBotButtonLockRoute
+  '/api/public/bot-catalog': typeof ApiPublicBotCatalogRoute
+  '/api/public/bot-diagnose': typeof ApiPublicBotDiagnoseRoute
+  '/api/public/bot-media': typeof ApiPublicBotMediaRoute
+  '/api/public/bot-message': typeof ApiPublicBotMessageRoute
+  '/api/public/bot-order': typeof ApiPublicBotOrderRoute
+  '/api/public/bot-order-status': typeof ApiPublicBotOrderStatusRoute
+  '/api/public/bot-paused': typeof ApiPublicBotPausedRoute
+  '/api/public/bot-report-request': typeof ApiPublicBotReportRequestRoute
+  '/api/public/bot-ticket': typeof ApiPublicBotTicketRoute
+  '/api/public/catalog-assistant': typeof ApiPublicCatalogAssistantRoute
+  '/api/public/catalog-cover': typeof ApiPublicCatalogCoverRoute
+  '/api/public/catalog-fix-question': typeof ApiPublicCatalogFixQuestionRoute
+  '/api/public/crm-media': typeof ApiPublicCrmMediaRoute
+  '/api/public/customer-link': typeof ApiPublicCustomerLinkRoute
+  '/api/public/desktop-app': typeof ApiPublicDesktopAppRoute
+  '/api/public/header-image': typeof ApiPublicHeaderImageRoute
+  '/api/public/jobs/catalog-sync': typeof ApiPublicJobsCatalogSyncRoute
+  '/api/public/jobs/github-backup': typeof ApiPublicJobsGithubBackupRoute
+  '/api/public/jobs/station-weekly': typeof ApiPublicJobsStationWeeklyRoute
+  '/api/public/jobs/study-sms': typeof ApiPublicJobsStudySmsRoute
+  '/api/public/jobs/telemetry-poll': typeof ApiPublicJobsTelemetryPollRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/acts': typeof ActsRouteWithChildren
+  '/catalogs': typeof CatalogsRoute
+  '/customer': typeof CustomerRoute
+  '/engineers': typeof EngineersRoute
+  '/user': typeof UserRoute
+  '/acts_/add': typeof ActsAddRoute
+  '/acts_/join': typeof ActsJoinRoute
+  '/r/$code': typeof RCodeRoute
+  '/s/$code': typeof SCodeRoute
+  '/acts/': typeof ActsIndexRoute
+  '/acts/rate/$token': typeof ActsRateTokenRoute
+  '/api/public/acts-bridge': typeof ApiPublicActsBridgeRoute
+  '/api/public/app-version': typeof ApiPublicAppVersionRoute
+  '/api/public/bot-button-lock': typeof ApiPublicBotButtonLockRoute
+  '/api/public/bot-catalog': typeof ApiPublicBotCatalogRoute
+  '/api/public/bot-diagnose': typeof ApiPublicBotDiagnoseRoute
+  '/api/public/bot-media': typeof ApiPublicBotMediaRoute
+  '/api/public/bot-message': typeof ApiPublicBotMessageRoute
+  '/api/public/bot-order': typeof ApiPublicBotOrderRoute
+  '/api/public/bot-order-status': typeof ApiPublicBotOrderStatusRoute
+  '/api/public/bot-paused': typeof ApiPublicBotPausedRoute
+  '/api/public/bot-report-request': typeof ApiPublicBotReportRequestRoute
+  '/api/public/bot-ticket': typeof ApiPublicBotTicketRoute
+  '/api/public/catalog-assistant': typeof ApiPublicCatalogAssistantRoute
+  '/api/public/catalog-cover': typeof ApiPublicCatalogCoverRoute
+  '/api/public/catalog-fix-question': typeof ApiPublicCatalogFixQuestionRoute
+  '/api/public/crm-media': typeof ApiPublicCrmMediaRoute
+  '/api/public/customer-link': typeof ApiPublicCustomerLinkRoute
+  '/api/public/desktop-app': typeof ApiPublicDesktopAppRoute
+  '/api/public/header-image': typeof ApiPublicHeaderImageRoute
+  '/api/public/jobs/catalog-sync': typeof ApiPublicJobsCatalogSyncRoute
+  '/api/public/jobs/github-backup': typeof ApiPublicJobsGithubBackupRoute
+  '/api/public/jobs/station-weekly': typeof ApiPublicJobsStationWeeklyRoute
+  '/api/public/jobs/study-sms': typeof ApiPublicJobsStudySmsRoute
+  '/api/public/jobs/telemetry-poll': typeof ApiPublicJobsTelemetryPollRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/acts'
+    | '/catalogs'
+    | '/customer'
+    | '/engineers'
+    | '/user'
+    | '/acts/add'
+    | '/acts/join'
+    | '/r/$code'
+    | '/s/$code'
+    | '/acts/'
+    | '/acts/rate/$token'
+    | '/api/public/acts-bridge'
+    | '/api/public/app-version'
+    | '/api/public/bot-button-lock'
+    | '/api/public/bot-catalog'
+    | '/api/public/bot-diagnose'
+    | '/api/public/bot-media'
+    | '/api/public/bot-message'
+    | '/api/public/bot-order'
+    | '/api/public/bot-order-status'
+    | '/api/public/bot-paused'
+    | '/api/public/bot-report-request'
+    | '/api/public/bot-ticket'
+    | '/api/public/catalog-assistant'
+    | '/api/public/catalog-cover'
+    | '/api/public/catalog-fix-question'
+    | '/api/public/crm-media'
+    | '/api/public/customer-link'
+    | '/api/public/desktop-app'
+    | '/api/public/header-image'
+    | '/api/public/jobs/catalog-sync'
+    | '/api/public/jobs/github-backup'
+    | '/api/public/jobs/station-weekly'
+    | '/api/public/jobs/study-sms'
+    | '/api/public/jobs/telemetry-poll'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/catalogs'
+    | '/customer'
+    | '/engineers'
+    | '/user'
+    | '/acts/add'
+    | '/acts/join'
+    | '/r/$code'
+    | '/s/$code'
+    | '/acts'
+    | '/acts/rate/$token'
+    | '/api/public/acts-bridge'
+    | '/api/public/app-version'
+    | '/api/public/bot-button-lock'
+    | '/api/public/bot-catalog'
+    | '/api/public/bot-diagnose'
+    | '/api/public/bot-media'
+    | '/api/public/bot-message'
+    | '/api/public/bot-order'
+    | '/api/public/bot-order-status'
+    | '/api/public/bot-paused'
+    | '/api/public/bot-report-request'
+    | '/api/public/bot-ticket'
+    | '/api/public/catalog-assistant'
+    | '/api/public/catalog-cover'
+    | '/api/public/catalog-fix-question'
+    | '/api/public/crm-media'
+    | '/api/public/customer-link'
+    | '/api/public/desktop-app'
+    | '/api/public/header-image'
+    | '/api/public/jobs/catalog-sync'
+    | '/api/public/jobs/github-backup'
+    | '/api/public/jobs/station-weekly'
+    | '/api/public/jobs/study-sms'
+    | '/api/public/jobs/telemetry-poll'
+  id:
+    | '__root__'
+    | '/'
+    | '/acts'
+    | '/catalogs'
+    | '/customer'
+    | '/engineers'
+    | '/user'
+    | '/acts_/add'
+    | '/acts_/join'
+    | '/r/$code'
+    | '/s/$code'
+    | '/acts/'
+    | '/acts/rate/$token'
+    | '/api/public/acts-bridge'
+    | '/api/public/app-version'
+    | '/api/public/bot-button-lock'
+    | '/api/public/bot-catalog'
+    | '/api/public/bot-diagnose'
+    | '/api/public/bot-media'
+    | '/api/public/bot-message'
+    | '/api/public/bot-order'
+    | '/api/public/bot-order-status'
+    | '/api/public/bot-paused'
+    | '/api/public/bot-report-request'
+    | '/api/public/bot-ticket'
+    | '/api/public/catalog-assistant'
+    | '/api/public/catalog-cover'
+    | '/api/public/catalog-fix-question'
+    | '/api/public/crm-media'
+    | '/api/public/customer-link'
+    | '/api/public/desktop-app'
+    | '/api/public/header-image'
+    | '/api/public/jobs/catalog-sync'
+    | '/api/public/jobs/github-backup'
+    | '/api/public/jobs/station-weekly'
+    | '/api/public/jobs/study-sms'
+    | '/api/public/jobs/telemetry-poll'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ActsRoute: typeof ActsRouteWithChildren
+  CatalogsRoute: typeof CatalogsRoute
+  CustomerRoute: typeof CustomerRoute
+  EngineersRoute: typeof EngineersRoute
+  UserRoute: typeof UserRoute
+  ActsAddRoute: typeof ActsAddRoute
+  ActsJoinRoute: typeof ActsJoinRoute
+  RCodeRoute: typeof RCodeRoute
+  SCodeRoute: typeof SCodeRoute
+  ApiPublicActsBridgeRoute: typeof ApiPublicActsBridgeRoute
+  ApiPublicAppVersionRoute: typeof ApiPublicAppVersionRoute
+  ApiPublicBotButtonLockRoute: typeof ApiPublicBotButtonLockRoute
+  ApiPublicBotCatalogRoute: typeof ApiPublicBotCatalogRoute
+  ApiPublicBotDiagnoseRoute: typeof ApiPublicBotDiagnoseRoute
+  ApiPublicBotMediaRoute: typeof ApiPublicBotMediaRoute
+  ApiPublicBotMessageRoute: typeof ApiPublicBotMessageRoute
+  ApiPublicBotOrderRoute: typeof ApiPublicBotOrderRoute
+  ApiPublicBotOrderStatusRoute: typeof ApiPublicBotOrderStatusRoute
+  ApiPublicBotPausedRoute: typeof ApiPublicBotPausedRoute
+  ApiPublicBotReportRequestRoute: typeof ApiPublicBotReportRequestRoute
+  ApiPublicBotTicketRoute: typeof ApiPublicBotTicketRoute
+  ApiPublicCatalogAssistantRoute: typeof ApiPublicCatalogAssistantRoute
+  ApiPublicCatalogCoverRoute: typeof ApiPublicCatalogCoverRoute
+  ApiPublicCatalogFixQuestionRoute: typeof ApiPublicCatalogFixQuestionRoute
+  ApiPublicCrmMediaRoute: typeof ApiPublicCrmMediaRoute
+  ApiPublicCustomerLinkRoute: typeof ApiPublicCustomerLinkRoute
+  ApiPublicDesktopAppRoute: typeof ApiPublicDesktopAppRoute
+  ApiPublicHeaderImageRoute: typeof ApiPublicHeaderImageRoute
+  ApiPublicJobsCatalogSyncRoute: typeof ApiPublicJobsCatalogSyncRoute
+  ApiPublicJobsGithubBackupRoute: typeof ApiPublicJobsGithubBackupRoute
+  ApiPublicJobsStationWeeklyRoute: typeof ApiPublicJobsStationWeeklyRoute
+  ApiPublicJobsStudySmsRoute: typeof ApiPublicJobsStudySmsRoute
+  ApiPublicJobsTelemetryPollRoute: typeof ApiPublicJobsTelemetryPollRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +510,301 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/acts': {
+      id: '/acts'
+      path: '/acts'
+      fullPath: '/acts'
+      preLoaderRoute: typeof ActsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/catalogs': {
+      id: '/catalogs'
+      path: '/catalogs'
+      fullPath: '/catalogs'
+      preLoaderRoute: typeof CatalogsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/customer': {
+      id: '/customer'
+      path: '/customer'
+      fullPath: '/customer'
+      preLoaderRoute: typeof CustomerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/engineers': {
+      id: '/engineers'
+      path: '/engineers'
+      fullPath: '/engineers'
+      preLoaderRoute: typeof EngineersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/user': {
+      id: '/user'
+      path: '/user'
+      fullPath: '/user'
+      preLoaderRoute: typeof UserRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/acts/': {
+      id: '/acts/'
+      path: '/'
+      fullPath: '/acts/'
+      preLoaderRoute: typeof ActsIndexRouteImport
+      parentRoute: typeof ActsRoute
+    }
+    '/acts_/add': {
+      id: '/acts_/add'
+      path: '/acts/add'
+      fullPath: '/acts/add'
+      preLoaderRoute: typeof ActsAddRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/acts_/join': {
+      id: '/acts_/join'
+      path: '/acts/join'
+      fullPath: '/acts/join'
+      preLoaderRoute: typeof ActsJoinRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/r/$code': {
+      id: '/r/$code'
+      path: '/r/$code'
+      fullPath: '/r/$code'
+      preLoaderRoute: typeof RCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/s/$code': {
+      id: '/s/$code'
+      path: '/s/$code'
+      fullPath: '/s/$code'
+      preLoaderRoute: typeof SCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/acts/rate/$token': {
+      id: '/acts/rate/$token'
+      path: '/rate/$token'
+      fullPath: '/acts/rate/$token'
+      preLoaderRoute: typeof ActsRateTokenRouteImport
+      parentRoute: typeof ActsRoute
+    }
+    '/api/public/acts-bridge': {
+      id: '/api/public/acts-bridge'
+      path: '/api/public/acts-bridge'
+      fullPath: '/api/public/acts-bridge'
+      preLoaderRoute: typeof ApiPublicActsBridgeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/app-version': {
+      id: '/api/public/app-version'
+      path: '/api/public/app-version'
+      fullPath: '/api/public/app-version'
+      preLoaderRoute: typeof ApiPublicAppVersionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/bot-button-lock': {
+      id: '/api/public/bot-button-lock'
+      path: '/api/public/bot-button-lock'
+      fullPath: '/api/public/bot-button-lock'
+      preLoaderRoute: typeof ApiPublicBotButtonLockRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/bot-catalog': {
+      id: '/api/public/bot-catalog'
+      path: '/api/public/bot-catalog'
+      fullPath: '/api/public/bot-catalog'
+      preLoaderRoute: typeof ApiPublicBotCatalogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/bot-diagnose': {
+      id: '/api/public/bot-diagnose'
+      path: '/api/public/bot-diagnose'
+      fullPath: '/api/public/bot-diagnose'
+      preLoaderRoute: typeof ApiPublicBotDiagnoseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/bot-media': {
+      id: '/api/public/bot-media'
+      path: '/api/public/bot-media'
+      fullPath: '/api/public/bot-media'
+      preLoaderRoute: typeof ApiPublicBotMediaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/bot-message': {
+      id: '/api/public/bot-message'
+      path: '/api/public/bot-message'
+      fullPath: '/api/public/bot-message'
+      preLoaderRoute: typeof ApiPublicBotMessageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/bot-order': {
+      id: '/api/public/bot-order'
+      path: '/api/public/bot-order'
+      fullPath: '/api/public/bot-order'
+      preLoaderRoute: typeof ApiPublicBotOrderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/bot-order-status': {
+      id: '/api/public/bot-order-status'
+      path: '/api/public/bot-order-status'
+      fullPath: '/api/public/bot-order-status'
+      preLoaderRoute: typeof ApiPublicBotOrderStatusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/bot-paused': {
+      id: '/api/public/bot-paused'
+      path: '/api/public/bot-paused'
+      fullPath: '/api/public/bot-paused'
+      preLoaderRoute: typeof ApiPublicBotPausedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/bot-report-request': {
+      id: '/api/public/bot-report-request'
+      path: '/api/public/bot-report-request'
+      fullPath: '/api/public/bot-report-request'
+      preLoaderRoute: typeof ApiPublicBotReportRequestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/bot-ticket': {
+      id: '/api/public/bot-ticket'
+      path: '/api/public/bot-ticket'
+      fullPath: '/api/public/bot-ticket'
+      preLoaderRoute: typeof ApiPublicBotTicketRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/catalog-assistant': {
+      id: '/api/public/catalog-assistant'
+      path: '/api/public/catalog-assistant'
+      fullPath: '/api/public/catalog-assistant'
+      preLoaderRoute: typeof ApiPublicCatalogAssistantRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/catalog-cover': {
+      id: '/api/public/catalog-cover'
+      path: '/api/public/catalog-cover'
+      fullPath: '/api/public/catalog-cover'
+      preLoaderRoute: typeof ApiPublicCatalogCoverRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/catalog-fix-question': {
+      id: '/api/public/catalog-fix-question'
+      path: '/api/public/catalog-fix-question'
+      fullPath: '/api/public/catalog-fix-question'
+      preLoaderRoute: typeof ApiPublicCatalogFixQuestionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/crm-media': {
+      id: '/api/public/crm-media'
+      path: '/api/public/crm-media'
+      fullPath: '/api/public/crm-media'
+      preLoaderRoute: typeof ApiPublicCrmMediaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/customer-link': {
+      id: '/api/public/customer-link'
+      path: '/api/public/customer-link'
+      fullPath: '/api/public/customer-link'
+      preLoaderRoute: typeof ApiPublicCustomerLinkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/desktop-app': {
+      id: '/api/public/desktop-app'
+      path: '/api/public/desktop-app'
+      fullPath: '/api/public/desktop-app'
+      preLoaderRoute: typeof ApiPublicDesktopAppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/header-image': {
+      id: '/api/public/header-image'
+      path: '/api/public/header-image'
+      fullPath: '/api/public/header-image'
+      preLoaderRoute: typeof ApiPublicHeaderImageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/jobs/catalog-sync': {
+      id: '/api/public/jobs/catalog-sync'
+      path: '/api/public/jobs/catalog-sync'
+      fullPath: '/api/public/jobs/catalog-sync'
+      preLoaderRoute: typeof ApiPublicJobsCatalogSyncRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/jobs/github-backup': {
+      id: '/api/public/jobs/github-backup'
+      path: '/api/public/jobs/github-backup'
+      fullPath: '/api/public/jobs/github-backup'
+      preLoaderRoute: typeof ApiPublicJobsGithubBackupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/jobs/station-weekly': {
+      id: '/api/public/jobs/station-weekly'
+      path: '/api/public/jobs/station-weekly'
+      fullPath: '/api/public/jobs/station-weekly'
+      preLoaderRoute: typeof ApiPublicJobsStationWeeklyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/jobs/study-sms': {
+      id: '/api/public/jobs/study-sms'
+      path: '/api/public/jobs/study-sms'
+      fullPath: '/api/public/jobs/study-sms'
+      preLoaderRoute: typeof ApiPublicJobsStudySmsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/jobs/telemetry-poll': {
+      id: '/api/public/jobs/telemetry-poll'
+      path: '/api/public/jobs/telemetry-poll'
+      fullPath: '/api/public/jobs/telemetry-poll'
+      preLoaderRoute: typeof ApiPublicJobsTelemetryPollRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface ActsRouteChildren {
+  ActsIndexRoute: typeof ActsIndexRoute
+  ActsRateTokenRoute: typeof ActsRateTokenRoute
+}
+
+const ActsRouteChildren: ActsRouteChildren = {
+  ActsIndexRoute: ActsIndexRoute,
+  ActsRateTokenRoute: ActsRateTokenRoute,
+}
+
+const ActsRouteWithChildren = ActsRoute._addFileChildren(ActsRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ActsRoute: ActsRouteWithChildren,
+  CatalogsRoute: CatalogsRoute,
+  CustomerRoute: CustomerRoute,
+  EngineersRoute: EngineersRoute,
+  UserRoute: UserRoute,
+  ActsAddRoute: ActsAddRoute,
+  ActsJoinRoute: ActsJoinRoute,
+  RCodeRoute: RCodeRoute,
+  SCodeRoute: SCodeRoute,
+  ApiPublicActsBridgeRoute: ApiPublicActsBridgeRoute,
+  ApiPublicAppVersionRoute: ApiPublicAppVersionRoute,
+  ApiPublicBotButtonLockRoute: ApiPublicBotButtonLockRoute,
+  ApiPublicBotCatalogRoute: ApiPublicBotCatalogRoute,
+  ApiPublicBotDiagnoseRoute: ApiPublicBotDiagnoseRoute,
+  ApiPublicBotMediaRoute: ApiPublicBotMediaRoute,
+  ApiPublicBotMessageRoute: ApiPublicBotMessageRoute,
+  ApiPublicBotOrderRoute: ApiPublicBotOrderRoute,
+  ApiPublicBotOrderStatusRoute: ApiPublicBotOrderStatusRoute,
+  ApiPublicBotPausedRoute: ApiPublicBotPausedRoute,
+  ApiPublicBotReportRequestRoute: ApiPublicBotReportRequestRoute,
+  ApiPublicBotTicketRoute: ApiPublicBotTicketRoute,
+  ApiPublicCatalogAssistantRoute: ApiPublicCatalogAssistantRoute,
+  ApiPublicCatalogCoverRoute: ApiPublicCatalogCoverRoute,
+  ApiPublicCatalogFixQuestionRoute: ApiPublicCatalogFixQuestionRoute,
+  ApiPublicCrmMediaRoute: ApiPublicCrmMediaRoute,
+  ApiPublicCustomerLinkRoute: ApiPublicCustomerLinkRoute,
+  ApiPublicDesktopAppRoute: ApiPublicDesktopAppRoute,
+  ApiPublicHeaderImageRoute: ApiPublicHeaderImageRoute,
+  ApiPublicJobsCatalogSyncRoute: ApiPublicJobsCatalogSyncRoute,
+  ApiPublicJobsGithubBackupRoute: ApiPublicJobsGithubBackupRoute,
+  ApiPublicJobsStationWeeklyRoute: ApiPublicJobsStationWeeklyRoute,
+  ApiPublicJobsStudySmsRoute: ApiPublicJobsStudySmsRoute,
+  ApiPublicJobsTelemetryPollRoute: ApiPublicJobsTelemetryPollRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

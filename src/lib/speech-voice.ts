@@ -24,7 +24,7 @@ export function spokenText(raw: string): string {
 const MALE = /tariq|maged|majed|naayf|naif|hamed|shakir|fahed|omar|hamdan|\bmale\b/i;
 const FEMALE = /laila|layla|mariam|maryam|salma|zariyah|hoda|amira|female|zeina|sana|fatima/i;
 /** Prefers a male Arabic voice; lowers the pitch when only an unknown or female voice exists. */
-export function pickMaleVoice<T extends { name: string; lang: string; voiceURI?: string }>(voices: T[]): { voice?: T; pitch: number } {
+export function pickMaleVoice<T extends { name: string; lang: string; voiceURI?: string }>(voices: T[]): { voice?: T | undefined; pitch: number } {
   const ar = voices.filter((v) => v.lang.toLowerCase().startsWith("ar"));
   const id = (v: T) => `${v.name} ${v.voiceURI ?? ""}`;
   const male = ar.find((v) => MALE.test(id(v)) && !FEMALE.test(id(v)));

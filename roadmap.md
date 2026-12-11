@@ -1,4 +1,6 @@
 # Roadmap
+- [ ] Connect GitHub API in the newly moved workspace (23:29 request).
+- [ ] Connect n8n in the newly moved workspace (23:29 request).
 - [ ] Fetch and display Deye measured energy history, complete device readings and live battery/grid flow; verify real station screens.
 - [x] Restore catalog-site documents, certificates and videos; fix assistant selection/delivery and verify real files. 442 library entries (64 catalogs, 226 certificates, 109 datasheets, 53 manuals, 45 guides, 4 videos, 2 warranties, 3 compatibility) with local asset pointers; 17 tests passed and real assistant answers verified for Deye manual, Suntech warranty, Pylontech Fidus 16 and Solis video. Remaining source records may need an export from the other account.
 - [x] Connect GitHub API afresh after the 09:20 workspace move.

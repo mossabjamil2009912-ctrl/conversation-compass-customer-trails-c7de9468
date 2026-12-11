@@ -29,6 +29,13 @@
       "when": 1796977660455,
       "tag": "0003_apply_imported_schema",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796978311258,
+      "tag": "0004_sync_sequences_after_import",
+      "breakpoints": true
     }
   ]
 }

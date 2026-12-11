@@ -1,0 +1,2 @@
+select setval('public.system_readings_id_seq', greatest((select coalesce(max(id),1) from public.system_readings),1));
+select setval('public.support_ticket_seq', greatest((select coalesce(max(substring(ticket_no from '\d+$')::int),1009) from public.support_tickets)+1,1010), false);

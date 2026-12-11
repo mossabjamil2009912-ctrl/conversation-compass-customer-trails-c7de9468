@@ -1,7 +1,7 @@
 [
 {"capability":"code","source":"github","outcome":"migrate","status":"verified","next_action":"none"},
 {"capability":"schema","source":"drizzle migrations","outcome":"migrate","status":"verified","next_action":"none"},
-{"capability":"records","source":"old database","outcome":"migrate","status":"pending","next_action":"user exports tables as CSV from the original project"},
+{"capability":"records","source":"CSV export","outcome":"migrate","status":"verified","next_action":"none (tables without export: acts_options, acts_reviews, acts_review_reports, customer_push_tokens, preset_reports, study_sms, support_devices, station_*, catalog_sync_skips)"},
 {"capability":"storage files","source":"old storage","outcome":"migrate","status":"pending","next_action":"buckets and files not yet copied"},
 {"capability":"secrets","source":"old project","outcome":"preserve","status":"pending","next_action":"DASHBOARD_PASSWORD, BOT_INGEST_SECRET, ENGINEER_ADDER_CODE, FLOW_PIN, SOLIS, QUICKCONNECT, FIREBASE keys"},
 {"capability":"github sync","source":"user","outcome":"new repo","status":"pending","next_action":"user connects in Project settings -> Git"}

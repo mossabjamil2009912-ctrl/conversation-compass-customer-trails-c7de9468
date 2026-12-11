@@ -2,14 +2,14 @@
 export type PickCat = { id: string; title: string; keywords: string; created_at?: string; doc_type?: string; brand?: string };
 
 const BRANDS: [RegExp, string][] = [
-  [/سول[يى][سز]|solis/i, "solis"],
+  [/سول[يى]?[سز]|solis/i, "solis"],
   [/دا[يى]|ديي|deye/i, "deye"],
-  [/بايلونتك|بيلونتك|بايلون|pylontech/i, "pylontech"],
+  [/بايلونتك|بيلونتك|بايلون|بيلون|بلونتك|pylon ?tech/i, "pylontech"],
   [/سانتك|سنتك|صنتك|صن تك|suntech/i, "suntech"],
   [/هايث[يى]وم|ه[يى]ث[يى]وم|hithium/i, "hithium"],
-  [/ل[يى]و? ?باور|lipower|li power/i, "lipower"],
+  [/ل[يى]و? ?باور|لاي ?باور|lipower|li ?power/i, "lipower"],
   [/ف[يى]د[يو]?و?س|fidus/i, "fidus"],
-  [/ه[يى]رو|heroee/i, "heroee"],
+  [/ه[يى]رو|هيروي|heroee/i, "heroee"],
 ];
 const digits = (s: string) =>
   s.replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660)).replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0));
@@ -22,6 +22,7 @@ export function documentType(text: string): string {
   if (/توافق|compatibility|matching/i.test(text)) return "compatibility";
   if (/ضمان|warranty/i.test(text)) return "warranty";
   if (/دليل|دليلات|manual/i.test(text)) return "manual";
+  if (/طريقة التركيب|تركيب/i.test(text)) return "guide";
   if (/إرشاد|ارشاد|guide/i.test(text)) return "guide";
   return "datasheet";
 }
@@ -29,7 +30,7 @@ export function documentType(text: string): string {
 /** Detects a catalog request; returns brand and optional power in kW. */
 export function parseCatalogRequest(text: string): { brand: string; kw: number | null } | null {
   const t = digits(text);
-  if (!/كتالوج|كاتالوج|كتلوج|داتا ?شيت|datasheet|catalog|دليل|دليلات|manual|شهاد|certificate|فيديو|فديو|video|ضمان|warranty|توافق|compatibility|guide/i.test(t)) return null;
+  if (!/كتالوج|كاتالوج|كتلوج|كتالوك|كاتلوج|كتالوق|داتا ?شيت|داتاشيت|datasheet|data ?sheet|catalog|بروشور|مواصفات|نشرة|دليل|دليلات|manual|شهاد|certificate|فيديو|فديو|video|ضمان|warranty|توافق|compatibility|guide|إرشاد|ارشاد|طريقة التركيب|تركيب/i.test(t)) return null;
   const brand = brandOf(t);
   if (!brand) return null;
   const m = t.match(/(\d+(?:\.\d+)?)/);

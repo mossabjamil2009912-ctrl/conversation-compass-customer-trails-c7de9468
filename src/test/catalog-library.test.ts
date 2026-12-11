@@ -54,3 +54,12 @@ describe("fidus 5", () => {
     expect(p.kind === "one" && p.cat.title).toMatch(/5\.12/);
   });
 });
+
+describe("request spellings", () => {
+  it("recognizes common spellings of brands and document words", async () => {
+    const { parseCatalogRequest } = await import("@/lib/catalog-pick");
+    expect(parseCatalogRequest("داتاشيت سولس 50")?.brand).toBe("solis");
+    expect(parseCatalogRequest("بروشور بيلون 16")?.brand).toBe("pylontech");
+    expect(parseCatalogRequest("مواصفات لاي باور 5")?.brand).toBe("lipower");
+  });
+});

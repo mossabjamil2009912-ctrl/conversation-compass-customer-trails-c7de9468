@@ -8,6 +8,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import logo from "@/assets/actes-logo.png";
 import { fixVoiceText } from "@/lib/voice-fix";
+import { spokenText, pickMaleVoice } from "@/lib/speech-voice";
 import { fetchWithQuoteSession } from "@/lib/quote-session-transport";
 import { rememberedAdmin } from "@/lib/remembered-admin";
 import { Button } from "@/components/ui/button";
@@ -17,12 +18,6 @@ type Msg = { role: "user" | "assistant"; content: string; file?: { title: string
 export const OPEN_ASSISTANT_EVENT = "actes:open-assistant";
 
 const SUGGEST = ["كم سعر سوليس 50؟", "ما حالة محطتي الآن؟", "كيف أربط رقم العميل بالمحطة؟"];
-
-// Short spoken version (no tables/markdown) so the phone voice starts fast.
-function speechText(t: string) {
-  return t.split("\n").filter((l) => !l.trim().startsWith("|")).join(" ")
-    .replace(/[*#_`>|]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 260);
-}
 
 /** Floating smart assistant for the catalogs: short, direct answers from the catalogs. */
 export function CatalogAssistant({ launcher, side = "left" }: { launcher?: (open: () => void) => ReactNode; side?: "left" | "right" } = {}) {
@@ -66,10 +61,11 @@ export function CatalogAssistant({ launcher, side = "left" }: { launcher?: (open
   function speak(text: string, idx: number) {
     stopAudio();
     if (!("speechSynthesis" in window)) return;
-    const voices = window.speechSynthesis.getVoices().filter((v) => v.lang.toLowerCase().startsWith("ar"));
-    const u = new SpeechSynthesisUtterance(speechText(text));
-    if (voices[0]) { u.voice = voices[0]; u.lang = voices[0].lang; } else u.lang = "ar";
-    u.rate = 1.1;
+    const { voice, pitch } = pickMaleVoice(window.speechSynthesis.getVoices());
+    const u = new SpeechSynthesisUtterance(spokenText(text));
+    if (voice) { u.voice = voice; u.lang = voice.lang; } else u.lang = "ar-SA";
+    u.pitch = pitch;
+    u.rate = 0.95;
     u.onend = () => setPlaying((p) => (p === idx ? null : p));
     u.onerror = () => setPlaying((p) => (p === idx ? null : p));
     setPlaying(idx);

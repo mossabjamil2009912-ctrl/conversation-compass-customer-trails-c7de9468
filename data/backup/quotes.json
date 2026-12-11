@@ -334,5 +334,680 @@
   "created_at": "2026-12-10T23:49:12.708858+00:00",
   "created_by_team_id": "22b1c3e7-f634-4e8a-88ed-8020f00053d3",
   "created_via": "customer"
+ },
+ {
+  "id": "acdaac6a-09b4-4954-86aa-f86c9b8e6fdd",
+  "quote_no": "ACTES-Q-261211-090410",
+  "customer_id": null,
+  "customer_name": null,
+  "phone": null,
+  "city": null,
+  "items": [
+   {
+    "key": "PV_SUNTECH_720",
+    "qty": 425,
+    "name": "الواح طاقة شمسية ماركة سنتك ان تايب قدرة اللوح: 720 وات وجهين",
+    "unit": "حبه",
+    "price": 130,
+    "specs": []
+   },
+   {
+    "key": "INV_SOLIS_80K_3P_HV",
+    "qty": 2,
+    "name": "إنفرتر سوليس هايبرد 80 كيلو وات 3 فاز جهد عالي",
+    "unit": "حبه",
+    "price": 6200,
+    "specs": []
+   },
+   {
+    "key": "BAT_PYLON_M1_4_74K",
+    "qty": 102,
+    "name": "بطارية ليثيوم بايلونتك 4.74 كيلووات ساعة",
+    "unit": "حبه",
+    "price": 750,
+    "specs": []
+   },
+   {
+    "key": "RACK_M1C_23",
+    "qty": 5,
+    "name": "راك بطاريةهاي فولتج بايلونتك M1C لعدد 23 بطارية + كنترول",
+    "unit": "حبة",
+    "price": 550,
+    "specs": []
+   },
+   {
+    "key": "KIT_M1C",
+    "qty": 5,
+    "name": "طقم توصيل بطارية هاي فولتج بايلونتك M1C",
+    "unit": "طقم",
+    "price": 200,
+    "specs": []
+   },
+   {
+    "key": "CTRL_M1C",
+    "qty": 5,
+    "name": "كنترول ربط بطاريات  هاي فولتج بايلونتك M1C",
+    "unit": "حبة",
+    "price": 800,
+    "specs": []
+   },
+   {
+    "key": "DCBOX_1500_10",
+    "qty": 3,
+    "name": "صندوق حماية - تيار مستمر DC",
+    "unit": "حبه",
+    "price": 630,
+    "specs": []
+   },
+   {
+    "key": "ac_11",
+    "qty": 1,
+    "name": "لوحة تجميع تيار متردد 80kw",
+    "unit": "حبه",
+    "price": 2134,
+    "specs": []
+   },
+   {
+    "key": "cable_cu_1500v_10mm",
+    "qty": 750,
+    "name": "كابل نحاس مجلفن 1500 فولت مفرد 10 مم",
+    "unit": "متر",
+    "price": 3,
+    "specs": []
+   },
+   {
+    "key": "EXT_MOUNT_KH2",
+    "qty": 425,
+    "name": "قاعدة خاوي مجلفن ارتفاع 1.5/2 m",
+    "unit": "لوح",
+    "price": 40,
+    "specs": []
+   },
+   {
+    "key": "AC_CABLE_4x70",
+    "qty": 8,
+    "name": "كابل تيار متردد AC نحاس 4×70 مم",
+    "unit": "متر",
+    "price": 0,
+    "specs": []
+   },
+   {
+    "key": "EXT_GND_SET",
+    "qty": 2,
+    "name": "التأريض وملحقاته (حفرة تأريض + بزبار تأريض 10cm + سيخ تأريض 14×120 cm + ملح + فحم)",
+    "unit": "طقم",
+    "price": 100,
+    "specs": []
+   },
+   {
+    "key": "EXT_GND_CABLE_10",
+    "qty": 2,
+    "name": "كابل تأريض 1×10",
+    "unit": "متر",
+    "price": 2.5,
+    "specs": []
+   },
+   {
+    "key": "EXT_GND_CABLE_16",
+    "qty": 2,
+    "name": "كابل تأريض 1×16",
+    "unit": "متر",
+    "price": 4.5,
+    "specs": []
+   },
+   {
+    "key": "EXT_LP_SET",
+    "qty": 2,
+    "name": "مانعة الصواعق وملحقاتها (سيخ 120×14 + لاقط صواعق + عمود الصواعق)",
+    "unit": "طقم",
+    "price": 160,
+    "specs": []
+   },
+   {
+    "key": "EXT_LP_CABLE_25",
+    "qty": 2,
+    "name": "كابل 1×25 ملحق مانعة الصواعق",
+    "unit": "متر",
+    "price": 6.5,
+    "specs": []
+   }
+  ],
+  "total": 175721,
+  "notes": null,
+  "created_at": "2026-12-11T09:04:10.28935+00:00",
+  "created_by_team_id": "22b1c3e7-f634-4e8a-88ed-8020f00053d3",
+  "created_via": null
+ },
+ {
+  "id": "128e68a6-658c-49d5-bc68-d0be728726da",
+  "quote_no": "ACTES-Q-261211-090410",
+  "customer_id": null,
+  "customer_name": null,
+  "phone": null,
+  "city": null,
+  "items": [
+   {
+    "key": "PV_SUNTECH_720",
+    "qty": 425,
+    "name": "الواح طاقة شمسية ماركة سنتك ان تايب قدرة اللوح: 720 وات وجهين",
+    "unit": "حبه",
+    "price": 130,
+    "specs": []
+   },
+   {
+    "key": "INV_SOLIS_80K_3P_HV",
+    "qty": 2,
+    "name": "إنفرتر سوليس هايبرد 80 كيلو وات 3 فاز جهد عالي",
+    "unit": "حبه",
+    "price": 6200,
+    "specs": []
+   },
+   {
+    "key": "BAT_PYLON_M1_4_74K",
+    "qty": 102,
+    "name": "بطارية ليثيوم بايلونتك 4.74 كيلووات ساعة",
+    "unit": "حبه",
+    "price": 750,
+    "specs": []
+   },
+   {
+    "key": "RACK_M1C_23",
+    "qty": 5,
+    "name": "راك بطاريةهاي فولتج بايلونتك M1C لعدد 23 بطارية + كنترول",
+    "unit": "حبة",
+    "price": 550,
+    "specs": []
+   },
+   {
+    "key": "KIT_M1C",
+    "qty": 5,
+    "name": "طقم توصيل بطارية هاي فولتج بايلونتك M1C",
+    "unit": "طقم",
+    "price": 200,
+    "specs": []
+   },
+   {
+    "key": "CTRL_M1C",
+    "qty": 5,
+    "name": "كنترول ربط بطاريات  هاي فولتج بايلونتك M1C",
+    "unit": "حبة",
+    "price": 800,
+    "specs": []
+   },
+   {
+    "key": "DCBOX_1500_10",
+    "qty": 3,
+    "name": "صندوق حماية - تيار مستمر DC",
+    "unit": "حبه",
+    "price": 630,
+    "specs": []
+   },
+   {
+    "key": "ac_11",
+    "qty": 1,
+    "name": "لوحة تجميع تيار متردد 80kw",
+    "unit": "حبه",
+    "price": 2134,
+    "specs": []
+   },
+   {
+    "key": "cable_cu_1500v_10mm",
+    "qty": 750,
+    "name": "كابل نحاس مجلفن 1500 فولت مفرد 10 مم",
+    "unit": "متر",
+    "price": 3,
+    "specs": []
+   },
+   {
+    "key": "AC_CABLE_4x70",
+    "qty": 8,
+    "name": "كابل تيار متردد AC نحاس 4×70 مم",
+    "unit": "متر",
+    "price": 0,
+    "specs": []
+   },
+   {
+    "key": "EXT_LP_SET",
+    "qty": 2,
+    "name": "مانعة الصواعق وملحقاتها (سيخ 120×14 + لاقط صواعق + عمود الصواعق)",
+    "unit": "طقم",
+    "price": 160,
+    "specs": []
+   },
+   {
+    "key": "EXT_LP_CABLE_25",
+    "qty": 2,
+    "name": "كابل 1×25 ملحق مانعة الصواعق",
+    "unit": "متر",
+    "price": 6.5,
+    "specs": []
+   }
+  ],
+  "total": 158507,
+  "notes": null,
+  "created_at": "2026-12-11T09:04:10.514724+00:00",
+  "created_by_team_id": "22b1c3e7-f634-4e8a-88ed-8020f00053d3",
+  "created_via": null
+ },
+ {
+  "id": "2ca16a2e-d6fd-4649-a325-a0689feacce6",
+  "quote_no": "ACTES-Q-261211-090448",
+  "customer_id": null,
+  "customer_name": null,
+  "phone": null,
+  "city": null,
+  "items": [
+   {
+    "key": "PV_SUNTECH_720",
+    "qty": 425,
+    "name": "الواح طاقة شمسية ماركة سنتك ان تايب قدرة اللوح: 720 وات وجهين",
+    "unit": "حبه",
+    "price": 130,
+    "specs": []
+   },
+   {
+    "key": "INV_SOLIS_125K_3P_HV",
+    "qty": 2,
+    "name": "إنفرتر سوليس هايبرد 125 كيلو وات 3 فاز جهد عالي",
+    "unit": "حبه",
+    "price": 9000,
+    "specs": []
+   },
+   {
+    "key": "BAT_PYLON_M1D_18K",
+    "qty": 27,
+    "name": "بطارية ليثيوم بايلونتك 18.09 كيلو وات ساعة (M1D)",
+    "unit": "حبه",
+    "price": 0,
+    "specs": []
+   },
+   {
+    "key": "RACK_M1D_16",
+    "qty": 2,
+    "name": "راك بطارية هاي فولتج بايلونتك M1D لعدد 16 بطارية+ كنترول",
+    "unit": "حبة",
+    "price": 450,
+    "specs": []
+   },
+   {
+    "key": "KIT_M1D",
+    "qty": 2,
+    "name": "طقم توصيل بطارية بايلونتك M1D",
+    "unit": "طقم",
+    "price": 200,
+    "specs": []
+   },
+   {
+    "key": "CTRL_M1D",
+    "qty": 2,
+    "name": "كنترول هاي فولتج بايلونتك M1D",
+    "unit": "حبة",
+    "price": 0,
+    "specs": []
+   },
+   {
+    "key": "DCBOX_1500_10",
+    "qty": 3,
+    "name": "صندوق حماية - تيار مستمر DC",
+    "unit": "حبه",
+    "price": 630,
+    "specs": []
+   },
+   {
+    "key": "ac_16",
+    "qty": 1,
+    "name": "لوحة تجميع تيار متردد 125kw",
+    "unit": "حبه",
+    "price": 3600,
+    "specs": []
+   },
+   {
+    "key": "cable_cu_1500v_10mm",
+    "qty": 750,
+    "name": "كابل نحاس مجلفن 1500 فولت مفرد 10 مم",
+    "unit": "متر",
+    "price": 3,
+    "specs": []
+   },
+   {
+    "key": "AC_CABLE_4x120",
+    "qty": 8,
+    "name": "كابل تيار متردد AC نحاس 4×120 مم",
+    "unit": "متر",
+    "price": 0,
+    "specs": []
+   },
+   {
+    "key": "EXT_GND_SET",
+    "qty": 2,
+    "name": "التأريض وملحقاته (حفرة تأريض + بزبار تأريض 10cm + سيخ تأريض 14×120 cm + ملح + فحم)",
+    "unit": "طقم",
+    "price": 100,
+    "specs": []
+   },
+   {
+    "key": "EXT_GND_CABLE_10",
+    "qty": 2,
+    "name": "كابل تأريض 1×10",
+    "unit": "متر",
+    "price": 2.5,
+    "specs": []
+   },
+   {
+    "key": "EXT_GND_CABLE_16",
+    "qty": 2,
+    "name": "كابل تأريض 1×16",
+    "unit": "متر",
+    "price": 4.5,
+    "specs": []
+   },
+   {
+    "key": "EXT_LP_SET",
+    "qty": 2,
+    "name": "مانعة الصواعق وملحقاتها (سيخ 120×14 + لاقط صواعق + عمود الصواعق)",
+    "unit": "طقم",
+    "price": 160,
+    "specs": []
+   },
+   {
+    "key": "EXT_LP_CABLE_25",
+    "qty": 2,
+    "name": "كابل 1×25 ملحق مانعة الصواعق",
+    "unit": "متر",
+    "price": 6.5,
+    "specs": []
+   }
+  ],
+  "total": 82837,
+  "notes": null,
+  "created_at": "2026-12-11T09:04:48.365325+00:00",
+  "created_by_team_id": "22b1c3e7-f634-4e8a-88ed-8020f00053d3",
+  "created_via": null
+ },
+ {
+  "id": "74573a61-82ec-4a0c-9fb7-e19829006acd",
+  "quote_no": "ACTES-Q-261211-090539",
+  "customer_id": null,
+  "customer_name": null,
+  "phone": null,
+  "city": null,
+  "items": [
+   {
+    "key": "PV_SUNTECH_720",
+    "qty": 1139,
+    "name": "الواح طاقة شمسية ماركة سنتك ان تايب قدرة اللوح: 720 وات وجهين",
+    "unit": "حبه",
+    "price": 130,
+    "specs": []
+   },
+   {
+    "key": "INV_SOLIS_125K_3P_HV",
+    "qty": 4,
+    "name": "إنفرتر سوليس هايبرد 125 كيلو وات 3 فاز جهد عالي",
+    "unit": "حبه",
+    "price": 9000,
+    "specs": []
+   },
+   {
+    "key": "BAT_PYLON_M5_15_68K",
+    "qty": 144,
+    "name": "بطارية ليثيوم بايلونتك 15.68 كيلو وات ساعة",
+    "unit": "حبه",
+    "price": 2200,
+    "specs": []
+   },
+   {
+    "key": "RACK_M5_16",
+    "qty": 12,
+    "name": "راك بطارية هاي فولتج بايلونتك M5 لعدد 16 بطارية+ كنترول",
+    "unit": "حبة",
+    "price": 450,
+    "specs": []
+   },
+   {
+    "key": "KIT_M5",
+    "qty": 12,
+    "name": "طقم توصيل بطارية بايلونتك M5",
+    "unit": "طقم",
+    "price": 200,
+    "specs": []
+   },
+   {
+    "key": "CTRL_M5",
+    "qty": 12,
+    "name": "كنترول هاي فولتج بايلونتك M5",
+    "unit": "حبة",
+    "price": 1300,
+    "specs": []
+   },
+   {
+    "key": "DCBOX_1500_10",
+    "qty": 7,
+    "name": "صندوق حماية - تيار مستمر DC",
+    "unit": "حبه",
+    "price": 630,
+    "specs": []
+   },
+   {
+    "key": "ac_16",
+    "qty": 1,
+    "name": "لوحة تجميع تيار متردد 125kw",
+    "unit": "حبه",
+    "price": 3600,
+    "specs": []
+   },
+   {
+    "key": "cable_cu_1500v_10mm",
+    "qty": 2010,
+    "name": "كابل نحاس مجلفن 1500 فولت مفرد 10 مم",
+    "unit": "متر",
+    "price": 3,
+    "specs": []
+   },
+   {
+    "key": "EXT_MOUNT_SH1",
+    "qty": 1139,
+    "name": "قاعدة شلمانات ارتفاع 1 m",
+    "unit": "لوح",
+    "price": 20,
+    "specs": []
+   },
+   {
+    "key": "AC_CABLE_4x120",
+    "qty": 16,
+    "name": "كابل تيار متردد AC نحاس 4×120 مم",
+    "unit": "متر",
+    "price": 0,
+    "specs": []
+   },
+   {
+    "key": "EXT_GND_SET",
+    "qty": 4,
+    "name": "التأريض وملحقاته (حفرة تأريض + بزبار تأريض 10cm + سيخ تأريض 14×120 cm + ملح + فحم)",
+    "unit": "طقم",
+    "price": 100,
+    "specs": []
+   },
+   {
+    "key": "EXT_GND_CABLE_10",
+    "qty": 4,
+    "name": "كابل تأريض 1×10",
+    "unit": "متر",
+    "price": 2.5,
+    "specs": []
+   },
+   {
+    "key": "EXT_GND_CABLE_16",
+    "qty": 4,
+    "name": "كابل تأريض 1×16",
+    "unit": "متر",
+    "price": 4.5,
+    "specs": []
+   },
+   {
+    "key": "EXT_LP_SET",
+    "qty": 4,
+    "name": "مانعة الصواعق وملحقاتها (سيخ 120×14 + لاقط صواعق + عمود الصواعق)",
+    "unit": "طقم",
+    "price": 160,
+    "specs": []
+   },
+   {
+    "key": "EXT_LP_CABLE_25",
+    "qty": 4,
+    "name": "كابل 1×25 ملحق مانعة الصواعق",
+    "unit": "متر",
+    "price": 6.5,
+    "specs": []
+   }
+  ],
+  "total": 562184,
+  "notes": null,
+  "created_at": "2026-12-11T09:05:39.738091+00:00",
+  "created_by_team_id": "22b1c3e7-f634-4e8a-88ed-8020f00053d3",
+  "created_via": null
+ },
+ {
+  "id": "4959f823-7a47-463d-9798-06ac0f682588",
+  "quote_no": "ACTES-Q-261211-091013",
+  "customer_id": null,
+  "customer_name": null,
+  "phone": null,
+  "city": null,
+  "items": [
+   {
+    "key": "PV_SUNTECH_720",
+    "qty": 1139,
+    "name": "الواح طاقة شمسية ماركة سنتك ان تايب قدرة اللوح: 720 وات وجهين",
+    "unit": "حبه",
+    "price": 130,
+    "specs": []
+   },
+   {
+    "key": "INV_SOLIS_125K_3P_HV",
+    "qty": 4,
+    "name": "إنفرتر سوليس هايبرد 125 كيلو وات 3 فاز جهد عالي",
+    "unit": "حبه",
+    "price": 9000,
+    "specs": []
+   },
+   {
+    "key": "BAT_PYLON_M1D_18K",
+    "qty": 125,
+    "name": "بطارية ليثيوم بايلونتك 18.09 كيلو وات ساعة (M1D)",
+    "unit": "حبه",
+    "price": 0,
+    "specs": []
+   },
+   {
+    "key": "RACK_M1D_16",
+    "qty": 9,
+    "name": "راك بطارية هاي فولتج بايلونتك M1D لعدد 16 بطارية+ كنترول",
+    "unit": "حبة",
+    "price": 450,
+    "specs": []
+   },
+   {
+    "key": "KIT_M1D",
+    "qty": 9,
+    "name": "طقم توصيل بطارية بايلونتك M1D",
+    "unit": "طقم",
+    "price": 200,
+    "specs": []
+   },
+   {
+    "key": "CTRL_M1D",
+    "qty": 9,
+    "name": "كنترول هاي فولتج بايلونتك M1D",
+    "unit": "حبة",
+    "price": 0,
+    "specs": []
+   },
+   {
+    "key": "DCBOX_1500_10",
+    "qty": 7,
+    "name": "صندوق حماية - تيار مستمر DC",
+    "unit": "حبه",
+    "price": 630,
+    "specs": []
+   },
+   {
+    "key": "ac_16",
+    "qty": 1,
+    "name": "لوحة تجميع تيار متردد 125kw",
+    "unit": "حبه",
+    "price": 3600,
+    "specs": []
+   },
+   {
+    "key": "cable_cu_1500v_10mm",
+    "qty": 2010,
+    "name": "كابل نحاس مجلفن 1500 فولت مفرد 10 مم",
+    "unit": "متر",
+    "price": 3,
+    "specs": []
+   },
+   {
+    "key": "EXT_MOUNT_KHW",
+    "qty": 1139,
+    "name": "قاعدة خاوي مع المشاية ارتفاع 2/2.5 m",
+    "unit": "لوح",
+    "price": 45,
+    "specs": []
+   },
+   {
+    "key": "AC_CABLE_4x120",
+    "qty": 16,
+    "name": "كابل تيار متردد AC نحاس 4×120 مم",
+    "unit": "متر",
+    "price": 0,
+    "specs": []
+   },
+   {
+    "key": "EXT_GND_SET",
+    "qty": 4,
+    "name": "التأريض وملحقاته (حفرة تأريض + بزبار تأريض 10cm + سيخ تأريض 14×120 cm + ملح + فحم)",
+    "unit": "طقم",
+    "price": 100,
+    "specs": []
+   },
+   {
+    "key": "EXT_GND_CABLE_10",
+    "qty": 4,
+    "name": "كابل تأريض 1×10",
+    "unit": "متر",
+    "price": 2.5,
+    "specs": []
+   },
+   {
+    "key": "EXT_GND_CABLE_16",
+    "qty": 4,
+    "name": "كابل تأريض 1×16",
+    "unit": "متر",
+    "price": 4.5,
+    "specs": []
+   },
+   {
+    "key": "EXT_LP_SET",
+    "qty": 4,
+    "name": "مانعة الصواعق وملحقاتها (سيخ 120×14 + لاقط صواعق + عمود الصواعق)",
+    "unit": "طقم",
+    "price": 160,
+    "specs": []
+   },
+   {
+    "key": "EXT_LP_CABLE_25",
+    "qty": 4,
+    "name": "كابل 1×25 ملحق مانعة الصواعق",
+    "unit": "متر",
+    "price": 6.5,
+    "specs": []
+   }
+  ],
+  "total": 256309,
+  "notes": null,
+  "created_at": "2026-12-11T09:10:13.40837+00:00",
+  "created_by_team_id": "22b1c3e7-f634-4e8a-88ed-8020f00053d3",
+  "created_via": null
  }
 ]

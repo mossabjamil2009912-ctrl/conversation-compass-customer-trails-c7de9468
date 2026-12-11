@@ -1,5 +1,5 @@
 {
- "exported_at": "2026-12-11T08:55:17.343Z",
+ "exported_at": "2026-12-11T09:13:25.567Z",
  "rows": {
   "app_settings": 6,
   "bot_texts": 26,
@@ -12,7 +12,7 @@
   "preset_reports": 0,
   "customers": 81,
   "messages": 2320,
-  "quotes": 24,
+  "quotes": 29,
   "orders": 4,
   "orders_legacy": 21,
   "support_tickets": 4,

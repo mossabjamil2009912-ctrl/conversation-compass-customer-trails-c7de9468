@@ -18,6 +18,14 @@ const line = (key: string, qty: number): EqLine => ({ key, name: CAT.find((i) =>
 const run = (inv: string, invQty: number, panels: number, f = D) => applyEquations([line("PV_SUNTECH_720", panels), line(inv, invQty), line("DCBOX_1500_6", 1), line("ac_16", 1), line("cable", 1), line("mc4_connector", 1)], CAT, () => null, f);
 
 describe("AC Protection Grid", () => {
+  it("selects grid_30_2 for two HV inverters with imported JSON-string specifications", () => {
+    const imported = CAT.map((i) => ({ ...i, specs: JSON.stringify(i.specs) }));
+    expect(pickGridPanel(imported, [{ key: "INV_DEYE_30K_3P_HV", qty: 2 }], D).item?.key).toBe("grid_30_2");
+  });
+  it("does not invent protection ratings from malformed specifications", () => {
+    const malformed = CAT.map((i) => ({ ...i, specs: "[broken" }));
+    expect(pickGridPanel(malformed, [{ key: "INV_DEYE_30K_3P_HV", qty: 2 }], D).item).toBeUndefined();
+  });
   it("2 × 125kW HV adds grid_125_2 (main ≥ 475A, branch ≥ 237.5A)", () => {
     const p = pickGridPanel(CAT, [{ key: "INV_SOLIS_125K_3P_HV", qty: 2 }], D);
     expect(p.reqMainA).toBeCloseTo(474.9, 0);

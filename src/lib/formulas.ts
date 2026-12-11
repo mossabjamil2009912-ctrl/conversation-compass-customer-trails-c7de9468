@@ -289,7 +289,13 @@ export function acPanelWarning(lines: { key: string; name?: string; qty: number 
 // always picking the item from the CRM catalog (never from code). Other lines are untouched.
 export type EqItem = { key: string; name: string; unit: string | null; price: number | string | null; category: string; specs?: unknown; active?: boolean; kind?: string };
 export type EqLine = { key: string; name: string; unit: string | null; price: number; qty: number; specs: string[]; auto?: boolean };
-const specsOfItem = (r: EqItem) => (Array.isArray(r.specs) ? (r.specs as unknown[]).map(String) : []);
+const specsOfItem = (r: EqItem): string[] => {
+  let specs: unknown = r.specs;
+  if (typeof specs === "string") {
+    try { specs = JSON.parse(specs); } catch { return []; }
+  }
+  return Array.isArray(specs) ? specs.map(String) : [];
+};
 export function applyEquations<L extends EqLine>(lines: L[], items: EqItem[], keyOf: (l: L) => string | null, f: Formulas = F, type?: "res" | "com"): L[] {
   const ok = items.filter((i) => i.active !== false && (i.kind ?? "item") === "item");
   const find = (k: string) => ok.find((i) => i.key === k);

@@ -44,3 +44,13 @@ describe("restored product library", () => {
     }
   });
 });
+describe("fidus 5", () => {
+  it("sends the Fidus 5.12 datasheet for «كتالوج فيديوس 5 كيلو»", async () => {
+    const { libraryEntries } = await import("@/lib/catalog-library");
+    const { parseCatalogRequest, pickCatalog } = await import("@/lib/catalog-pick");
+    const r = parseCatalogRequest("كتالوج فيديوس 5 كيلو")!;
+    expect(r.brand).toBe("fidus");
+    const p = pickCatalog(libraryEntries as never, r.brand, r.kw, "datasheet");
+    expect(p.kind === "one" && p.cat.title).toMatch(/5\.12/);
+  });
+});

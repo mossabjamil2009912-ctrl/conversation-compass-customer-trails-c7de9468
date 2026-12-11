@@ -8,7 +8,7 @@ const BRANDS: [RegExp, string][] = [
   [/سانتك|سنتك|صنتك|صن تك|suntech/i, "suntech"],
   [/هايث[يى]وم|ه[يى]ث[يى]وم|hithium/i, "hithium"],
   [/ل[يى]و? ?باور|lipower|li power/i, "lipower"],
-  [/ف[يى]دوس|fidus/i, "fidus"],
+  [/ف[يى]د[يو]?و?س|fidus/i, "fidus"],
   [/ه[يى]رو|heroee/i, "heroee"],
 ];
 const digits = (s: string) =>
@@ -54,6 +54,8 @@ function covers(c: PickCat, kw: number): number {
   if (explicit.includes(kw) || exact) s = Math.max(s, 8);
   // Model codes carry the capacity without a unit: FB-L-16 is the 16 kWh unit.
   if (new RegExp(`(^|[^\\d.])${kw}(?![\\d.])`, "i").test(model)) s = Math.max(s, 6);
+  // "5 kW" asks for the 5.12 unit: whole-number requests match a decimal model code.
+  if (Number.isInteger(kw) && new RegExp(`(^|[^\\d.])${kw}\\.\\d+(?![\\d.])`).test(model)) s = Math.max(s, 6);
   const words = digits(`${c.title} ${c.keywords}`).replace(/[–—]/g, "-");
   for (const r of words.matchAll(/(\d+(?:\.\d+)?)\s*-\s*(\d+(?:\.\d+)?)/g)) {
     if (kw >= Number(r[1]) - 0.5 && kw <= Number(r[2]) + 0.5) s = Math.max(s, 5);
@@ -75,7 +77,9 @@ export type PickResult =
 export function pickCatalog(cats: PickCat[], brand: string, kw: number | null, type = "datasheet"): PickResult {
   // Arabic "شهادة" covers both conformity certificates and warranty cards.
   const family = type === "certificate" ? ["certificate", "warranty"] : type === "warranty" ? ["warranty", "certificate"] : type === "manual" ? ["manual", "guide"] : [type];
-  const mine = cats.filter((c) => (c.brand || brandOf(c.title) || brandOf(c.keywords)) === brand)
+  // Fidus is a Pylontech series: its files are stored under the Pylontech brand.
+  const mine = cats.filter((c) => (c.brand || brandOf(c.title) || brandOf(c.keywords)) === brand
+      || (brand === "fidus" && /fidus|ف[يى]دوس/i.test(`${c.title} ${c.keywords}`)))
     .filter((c) => family.includes(c.doc_type || documentType(c.title)));
   const titles = [...new Set(mine.map((c) => c.title))];
   if (kw == null) {

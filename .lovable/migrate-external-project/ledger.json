@@ -1,8 +1,44 @@
 [
-{"capability":"code","source":"github","outcome":"migrate","status":"verified","next_action":"none"},
-{"capability":"schema","source":"drizzle migrations","outcome":"migrate","status":"verified","next_action":"none"},
-{"capability":"records","source":"CSV export","outcome":"migrate","status":"verified","next_action":"none (tables without export: acts_options, acts_reviews, acts_review_reports, customer_push_tokens, preset_reports, study_sms, support_devices, station_*, catalog_sync_skips)"},
-{"capability":"storage files","source":"old storage","outcome":"migrate","status":"pending","next_action":"buckets and files not yet copied"},
-{"capability":"secrets","source":"old project","outcome":"preserve","status":"pending","next_action":"DASHBOARD_PASSWORD, BOT_INGEST_SECRET, ENGINEER_ADDER_CODE, FLOW_PIN, SOLIS, QUICKCONNECT, FIREBASE keys"},
-{"capability":"github sync","source":"user","outcome":"new repo","status":"pending","next_action":"user connects in Project settings -> Git"}
+  {
+    "capability": "code",
+    "source": "github",
+    "outcome": "migrate",
+    "status": "verified",
+    "next_action": "none"
+  },
+  {
+    "capability": "schema",
+    "source": "drizzle migrations",
+    "outcome": "migrate",
+    "status": "verified",
+    "next_action": "none"
+  },
+  {
+    "capability": "records",
+    "source": "CSV export",
+    "outcome": "migrate",
+    "status": "verified",
+    "next_action": "15 study_sms rows restored; pending historical row has no send_after; other supplied counts preserved"
+  },
+  {
+    "capability": "storage files",
+    "source": "old storage",
+    "outcome": "migrate",
+    "status": "partial",
+    "next_action": "12 unique files restored and verified private; catalog Fidus Pro opened in UI; 5 PDFs have unknown original folders; remaining catalog files/covers and study-files not supplied"
+  },
+  {
+    "capability": "secrets",
+    "source": "old project",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "DASHBOARD_PASSWORD, BOT_INGEST_SECRET, ENGINEER_ADDER_CODE, FLOW_PIN, SOLIS, QUICKCONNECT, FIREBASE keys"
+  },
+  {
+    "capability": "github sync",
+    "source": "user",
+    "outcome": "new repo",
+    "status": "pending",
+    "next_action": "user connects in Project settings -> Git"
+  }
 ]

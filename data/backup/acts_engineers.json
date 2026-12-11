@@ -36,7 +36,7 @@
    "الإشراف الهندسي"
   ],
   "years_exp": 9,
-  "projects": [],
+  "projects": "[]",
   "governorate": "حجة",
   "city": null,
   "bio": null,
@@ -84,7 +84,7 @@
    "الإشراف الهندسي"
   ],
   "years_exp": 11,
-  "projects": [],
+  "projects": "[]",
   "governorate": "أمانة العاصمة",
   "city": null,
   "bio": null,
@@ -110,7 +110,7 @@
   "tools": [],
   "services": [],
   "years_exp": 20,
-  "projects": [],
+  "projects": "[]",
   "governorate": "أمانة العاصمة",
   "city": null,
   "bio": null,
@@ -127,7 +127,7 @@
   "name": "صالح محمد علي الريمي",
   "phone": "771885000",
   "email": "Yemen1zin@gmail.com",
-  "photo_url": "https://c--89f818bb-bdfb-48aa-b430-46bfb3968616-prod.lovable.cloud/storage/v1/object/sign/crm-attachments/acts/1c9f502e-bb94-4f20-bd52-4920f3c40827.jpg?token=eyJraWQiOiI1ZjVkYmIyMS02ZTg0LTQ2M2UtYTdmOC1kYmRlNjA5NzYxZTkiLCJhbGciOiJFUzI1NiJ9.eyJ1cmwiOiJjcm0tYXR0YWNobWVudHMvYWN0cy8xYzlmNTAyZS1iYjk0LTRmMjAtYmQ1Mi00OTIwZjNjNDA4MjcuanBnIiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NjQxODQwOSwiZXhwIjoyMTExNzc4NDA5fQ.M--e4e3HHT9IZ_ZiXifMLVGKcJQyJVFtM6svsFmkHMVRhkn10YNB1DFM0tt5PV6UAzIB6yHvTrmPdVwgFBa7Kg",
+  "photo_url": "https://c--f7c9f681-5729-4eb9-b817-a952b629a938-prod.lovable.cloud/storage/v1/object/sign/crm-attachments/acts/1c9f502e-bb94-4f20-bd52-4920f3c40827.jpg?token=eyJraWQiOiI4NmU1YzgwNi03NGY3LTRiZDQtYmYyMS1mNmIyNjcwOGQyZGEiLCJhbGciOiJFUzI1NiJ9.eyJ1cmwiOiJjcm0tYXR0YWNobWVudHMvYWN0cy8xYzlmNTAyZS1iYjk0LTRmMjAtYmQ1Mi00OTIwZjNjNDA4MjcuanBnIiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5Njk3OTMxMywiZXhwIjoxODI4NTE1MzEzfQ.lYFpT5-dAg1YSOVtQovX8757N_NfgNklXua1gHqs2oPLNN6OBvmna9vIoiktdaUztks0EA_GZmurdFnfxyMtzw",
   "specialty": "هندسة طاقة متجددة",
   "university": null,
   "grad_year": null,
@@ -164,16 +164,7 @@
    "الإشراف الهندسي"
   ],
   "years_exp": 14,
-  "projects": [
-   {
-    "desc": "٤ انفاق تصل محافظه المهره بحضرموت وتعبر الخط الدولي السعوديه اليمن سلطنه عمان \n\n\n",
-    "title": "اناره انفاق المهره  بالطاقه الشمسيه قدره تخزينيه 1ميجا",
-    "images": [
-     "https://c--89f818bb-bdfb-48aa-b430-46bfb3968616-prod.lovable.cloud/storage/v1/object/sign/crm-attachments/acts/e92dfeda-f4b1-420a-9213-cd52615c13e0.jpg?token=eyJraWQiOiI1ZjVkYmIyMS02ZTg0LTQ2M2UtYTdmOC1kYmRlNjA5NzYxZTkiLCJhbGciOiJFUzI1NiJ9.eyJ1cmwiOiJjcm0tYXR0YWNobWVudHMvYWN0cy9lOTJkZmVkYS1mNGIxLTQyMGEtOTIxMy1jZDUyNjE1YzEzZTAuanBnIiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NjQxODg1MiwiZXhwIjoyMTExNzc4ODUyfQ.pNrAsLs9ztrGSsd8HZILy8ASa20wSm8LyYAa6OWHe4pVMDumA-zNRLKZHumO6xel7C9nA5a5b7NIx0KgncFDcA",
-     "https://c--89f818bb-bdfb-48aa-b430-46bfb3968616-prod.lovable.cloud/storage/v1/object/sign/crm-attachments/acts/a284603d-7ebc-4bac-8a56-ed75378baf6e.jpg?token=eyJraWQiOiI1ZjVkYmIyMS02ZTg0LTQ2M2UtYTdmOC1kYmRlNjA5NzYxZTkiLCJhbGciOiJFUzI1NiJ9.eyJ1cmwiOiJjcm0tYXR0YWNobWVudHMvYWN0cy9hMjg0NjAzZC03ZWJjLTRiYWMtOGE1Ni1lZDc1Mzc4YmFmNmUuanBnIiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NjQxODg2MywiZXhwIjoyMTExNzc4ODYzfQ.M3yU_3y8N6isK4lY4Fby0MkQqMLUI4oN7BTyJQ69B_m-GSSfzaVCEipVX-r53qxFLQnB5tXm0STHZN-Lss2H5A"
-    ]
-   }
-  ],
+  "projects": "[{\"desc\": \"٤ انفاق تصل محافظه المهره بحضرموت وتعبر الخط الدولي السعوديه اليمن سلطنه عمان \\n\\n\\n\", \"images\": [\"https://c--89f818bb-bdfb-48aa-b430-46bfb3968616-prod.lovable.cloud/storage/v1/object/sign/crm-attachments/acts/e92dfeda-f4b1-420a-9213-cd52615c13e0.jpg?token=eyJraWQiOiI1ZjVkYmIyMS02ZTg0LTQ2M2UtYTdmOC1kYmRlNjA5NzYxZTkiLCJhbGciOiJFUzI1NiJ9.eyJ1cmwiOiJjcm0tYXR0YWNobWVudHMvYWN0cy9lOTJkZmVkYS1mNGIxLTQyMGEtOTIxMy1jZDUyNjE1YzEzZTAuanBnIiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NjQxODg1MiwiZXhwIjoyMTExNzc4ODUyfQ.pNrAsLs9ztrGSsd8HZILy8ASa20wSm8LyYAa6OWHe4pVMDumA-zNRLKZHumO6xel7C9nA5a5b7NIx0KgncFDcA\", \"https://c--89f818bb-bdfb-48aa-b430-46bfb3968616-prod.lovable.cloud/storage/v1/object/sign/crm-attachments/acts/a284603d-7ebc-4bac-8a56-ed75378baf6e.jpg?token=eyJraWQiOiI1ZjVkYmIyMS02ZTg0LTQ2M2UtYTdmOC1kYmRlNjA5NzYxZTkiLCJhbGciOiJFUzI1NiJ9.eyJ1cmwiOiJjcm0tYXR0YWNobWVudHMvYWN0cy9hMjg0NjAzZC03ZWJjLTRiYWMtOGE1Ni1lZDc1Mzc4YmFmNmUuanBnIiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NjQxODg2MywiZXhwIjoyMTExNzc4ODYzfQ.M3yU_3y8N6isK4lY4Fby0MkQqMLUI4oN7BTyJQ69B_m-GSSfzaVCEipVX-r53qxFLQnB5tXm0STHZN-Lss2H5A\"], \"title\": \"اناره انفاق المهره  بالطاقه الشمسيه قدره تخزينيه 1ميجا\"}]",
   "governorate": "صنعاء",
   "city": null,
   "bio": null,

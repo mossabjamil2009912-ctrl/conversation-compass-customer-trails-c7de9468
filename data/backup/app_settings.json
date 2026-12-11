@@ -33,6 +33,6 @@
   "key": "customer_visibility",
   "value": 0,
   "updated_at": "2026-12-09T12:59:47.482+00:00",
-  "text_value": "{\"hidden\":[\"b:→ رجوع\",\"b:Fidus Pro 5.12kWh\",\"p:اختر نوع البطارية:\"]}"
+  "text_value": "{\"hidden\": [\"b:→ رجوع\", \"b:Fidus Pro 5.12kWh\", \"p:اختر نوع البطارية:\"]}"
  }
 ]

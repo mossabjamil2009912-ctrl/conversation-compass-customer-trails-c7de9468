@@ -252,18 +252,6 @@
   "mime": null
  },
  {
-  "id": "dc1ad325-2e52-4ed0-8e2c-c0c380d36eae",
-  "customer_id": "a1fcf485-ab99-42ab-93ed-c5e28bf75397",
-  "direction": "agent",
-  "kind": "pdf",
-  "text": "عرض سعر ACTES-Q-127361",
-  "created_at": "2026-10-19T21:58:38.844037+00:00",
-  "file_name": "عرض سعر ACTES-Q-127361 - ............pdf",
-  "media_id": null,
-  "media_url": "https://c--96e029d7-0337-4d7e-b5cc-ae8503aef863-prod.lovable.cloud/storage/v1/object/sign/crm-attachments/a1fcf485-ab99-42ab-93ed-c5e28bf75397/f3ae9a91-47b9-44fa-9187-37a2f85105a4.pdf?token=eyJraWQiOiI0OGE4Yjg3ZS00NmFhLTRiMDktODhmMy02YzE2Mzk5YWY0OGIiLCJhbGciOiJFUzI1NiJ9.eyJ1cmwiOiJjcm0tYXR0YWNobWVudHMvYTFmY2Y0ODUtYWI5OS00MmFiLTkzZWQtYzVlMjhiZjc1Mzk3L2YzYWU5YTkxLTQ3YjktNDRmYS05MTg3LTM3YTJmODUxMDVhNC5wZGYiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk0NzY2MzA2LCJleHAiOjE5NTI0NDYzMDZ9.4HSFfmnVlI7PZdPXzCMTCLhwcu4qDyzxXyYc5gA0AXIJijuSYiYxko-VgGXE9ACuwD854pBJvImL_m9N2xkdfQ",
-  "mime": "application/pdf"
- },
- {
   "id": "e6a655f3-2e0f-4f6a-9ec1-93b4bfbb6006",
   "customer_id": "030fa35d-2c00-4cfe-a3d0-c8e2db5f516a",
   "direction": "customer",
@@ -27838,5 +27826,17 @@
   "media_id": null,
   "media_url": null,
   "mime": null
+ },
+ {
+  "id": "dc1ad325-2e52-4ed0-8e2c-c0c380d36eae",
+  "customer_id": "a1fcf485-ab99-42ab-93ed-c5e28bf75397",
+  "direction": "agent",
+  "kind": "pdf",
+  "text": "عرض سعر ACTES-Q-127361",
+  "created_at": "2026-10-19T21:58:38.844037+00:00",
+  "file_name": "عرض سعر ACTES-Q-127361 - ............pdf",
+  "media_id": null,
+  "media_url": "https://c--f7c9f681-5729-4eb9-b817-a952b629a938-prod.lovable.cloud/storage/v1/object/sign/crm-attachments/a1fcf485-ab99-42ab-93ed-c5e28bf75397/f3ae9a91-47b9-44fa-9187-37a2f85105a4.pdf?token=eyJraWQiOiI4NmU1YzgwNi03NGY3LTRiZDQtYmYyMS1mNmIyNjcwOGQyZGEiLCJhbGciOiJFUzI1NiJ9.eyJ1cmwiOiJjcm0tYXR0YWNobWVudHMvYTFmY2Y0ODUtYWI5OS00MmFiLTkzZWQtYzVlMjhiZjc1Mzk3L2YzYWU5YTkxLTQ3YjktNDRmYS05MTg3LTM3YTJmODUxMDVhNC5wZGYiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk2OTc5MzEzLCJleHAiOjE4Mjg1MTUzMTN9.P6BsuFvNYb54LHO7TNyds0p2bxSqpVvu5pPKNCl45LOc5Tcw7vf-H4JO9ukeyKYai33b3J61RjOY7sITRBk1BA",
+  "mime": "application/pdf"
  }
 ]

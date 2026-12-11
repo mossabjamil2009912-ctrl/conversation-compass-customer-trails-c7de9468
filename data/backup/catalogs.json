@@ -9,7 +9,10 @@
   "file_path": "files/fbf93b9f-4235-493c-bbe2-8e1a45971ffa.pdf",
   "cover_path": "covers/fbf93b9f-4235-493c-bbe2-8e1a45971ffa.jpg",
   "page_count": 2,
-  "created_at": "2026-11-04T18:28:22.643865+00:00"
+  "created_at": "2026-11-04T18:28:22.643865+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "ff89e19c-7da4-417b-acd6-6871bde7e909",
@@ -21,7 +24,10 @@
   "file_path": "files/ff89e19c-7da4-417b-acd6-6871bde7e909.pdf",
   "cover_path": "covers/ff89e19c-7da4-417b-acd6-6871bde7e909.jpg",
   "page_count": 2,
-  "created_at": "2026-11-04T18:28:23.122406+00:00"
+  "created_at": "2026-11-04T18:28:23.122406+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "eb69fa0e-d262-4d51-999e-f95225598498",
@@ -33,7 +39,10 @@
   "file_path": "files/eb69fa0e-d262-4d51-999e-f95225598498.pdf",
   "cover_path": "covers/eb69fa0e-d262-4d51-999e-f95225598498.jpg",
   "page_count": 2,
-  "created_at": "2026-11-04T18:28:21.939695+00:00"
+  "created_at": "2026-11-04T18:28:21.939695+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "d08b733e-22a8-4fa6-8315-b60ec81b7cf0",
@@ -45,7 +54,10 @@
   "file_path": "files/d08b733e-22a8-4fa6-8315-b60ec81b7cf0.pdf",
   "cover_path": "covers/d08b733e-22a8-4fa6-8315-b60ec81b7cf0.jpg",
   "page_count": 2,
-  "created_at": "2026-11-04T18:28:30.199409+00:00"
+  "created_at": "2026-11-04T18:28:30.199409+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "d73be89a-08d3-42f4-a413-0c4fa2227c96",
@@ -57,7 +69,10 @@
   "file_path": "files/d73be89a-08d3-42f4-a413-0c4fa2227c96.pdf",
   "cover_path": "covers/d73be89a-08d3-42f4-a413-0c4fa2227c96.jpg",
   "page_count": 4,
-  "created_at": "2026-11-04T18:28:20.920077+00:00"
+  "created_at": "2026-11-04T18:28:20.920077+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "bd3d2eb9-3e13-4993-a961-b520d3d8e63d",
@@ -69,7 +84,10 @@
   "file_path": "files/bd3d2eb9-3e13-4993-a961-b520d3d8e63d.pdf",
   "cover_path": "covers/bd3d2eb9-3e13-4993-a961-b520d3d8e63d.jpg",
   "page_count": 2,
-  "created_at": "2026-11-04T18:28:19.130887+00:00"
+  "created_at": "2026-11-04T18:28:19.130887+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "bab31501-4a68-4e39-8b35-cfbf9d5a8fb0",
@@ -81,7 +99,10 @@
   "file_path": "files/bab31501-4a68-4e39-8b35-cfbf9d5a8fb0.pdf",
   "cover_path": "covers/bab31501-4a68-4e39-8b35-cfbf9d5a8fb0.jpg",
   "page_count": 2,
-  "created_at": "2026-11-04T18:28:19.475551+00:00"
+  "created_at": "2026-11-04T18:28:19.475551+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "b1770424-8b66-4cbf-8197-5f094b487908",
@@ -93,7 +114,10 @@
   "file_path": "files/b1770424-8b66-4cbf-8197-5f094b487908.pdf",
   "cover_path": "covers/b1770424-8b66-4cbf-8197-5f094b487908.jpg",
   "page_count": 2,
-  "created_at": "2026-11-04T18:27:16.84562+00:00"
+  "created_at": "2026-11-04T18:27:16.84562+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "adf98cf5-f4e2-4647-922a-f1c1b0d3770a",
@@ -105,7 +129,10 @@
   "file_path": "files/adf98cf5-f4e2-4647-922a-f1c1b0d3770a.pdf",
   "cover_path": "covers/adf98cf5-f4e2-4647-922a-f1c1b0d3770a.jpg",
   "page_count": 2,
-  "created_at": "2026-11-04T18:27:16.071775+00:00"
+  "created_at": "2026-11-04T18:27:16.071775+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "ac6af250-c20a-4f85-9227-1d3aa452a4d7",
@@ -117,7 +144,10 @@
   "file_path": "files/ac6af250-c20a-4f85-9227-1d3aa452a4d7.pdf",
   "cover_path": "covers/ac6af250-c20a-4f85-9227-1d3aa452a4d7.jpg",
   "page_count": 2,
-  "created_at": "2026-11-04T18:27:14.901968+00:00"
+  "created_at": "2026-11-04T18:27:14.901968+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "d1528d70-22b1-48a9-a908-c6bf3636be6f",
@@ -129,7 +159,10 @@
   "file_path": "files/d1528d70-22b1-48a9-a908-c6bf3636be6f-20261128.pdf",
   "cover_path": "covers/d1528d70-22b1-48a9-a908-c6bf3636be6f-20261128.jpg",
   "page_count": 2,
-  "created_at": "2026-11-04T18:28:21.942078+00:00"
+  "created_at": "2026-11-04T18:28:21.942078+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "9a1d0519-51d7-4f6f-9f07-14ed916007f8",
@@ -141,7 +174,10 @@
   "file_path": "files/9a1d0519-51d7-4f6f-9f07-14ed916007f8.pdf",
   "cover_path": "covers/9a1d0519-51d7-4f6f-9f07-14ed916007f8.jpg",
   "page_count": 2,
-  "created_at": "2026-11-04T18:27:13.706503+00:00"
+  "created_at": "2026-11-04T18:27:13.706503+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "75bb3b19-3a2e-4b6d-928e-8ff724d0c841",
@@ -153,7 +189,10 @@
   "file_path": "files/75bb3b19-3a2e-4b6d-928e-8ff724d0c841.pdf",
   "cover_path": "covers/75bb3b19-3a2e-4b6d-928e-8ff724d0c841.jpg",
   "page_count": 4,
-  "created_at": "2026-11-04T18:27:12.258241+00:00"
+  "created_at": "2026-11-04T18:27:12.258241+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "da2625b3-e1bb-46de-8f5f-38a65245793f",
@@ -165,7 +204,10 @@
   "file_path": "files/da2625b3-e1bb-46de-8f5f-38a65245793f.pdf",
   "cover_path": "covers/da2625b3-e1bb-46de-8f5f-38a65245793f.jpg",
   "page_count": 7,
-  "created_at": "2026-11-04T18:28:21.446212+00:00"
+  "created_at": "2026-11-04T18:28:21.446212+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "cccfc6d5-2f1e-482c-85f2-5461aecb4c5f",
@@ -177,7 +219,10 @@
   "file_path": "files/cccfc6d5-2f1e-482c-85f2-5461aecb4c5f.pdf",
   "cover_path": "covers/cccfc6d5-2f1e-482c-85f2-5461aecb4c5f.jpg",
   "page_count": 2,
-  "created_at": "2026-11-04T18:28:21.641162+00:00"
+  "created_at": "2026-11-04T18:28:21.641162+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "e83b044d-435d-4a3e-902a-5384d9dd16c6",
@@ -189,7 +234,10 @@
   "file_path": "files/e83b044d-435d-4a3e-902a-5384d9dd16c6.pdf",
   "cover_path": "covers/e83b044d-435d-4a3e-902a-5384d9dd16c6.jpg",
   "page_count": 2,
-  "created_at": "2026-11-04T18:28:20.996304+00:00"
+  "created_at": "2026-11-04T18:28:20.996304+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "bf123a89-c4a0-4b51-a488-ed89b9c90d64",
@@ -201,7 +249,10 @@
   "file_path": "files/bf123a89-c4a0-4b51-a488-ed89b9c90d64.pdf",
   "cover_path": "covers/bf123a89-c4a0-4b51-a488-ed89b9c90d64.jpg",
   "page_count": 7,
-  "created_at": "2026-11-04T18:28:19.550053+00:00"
+  "created_at": "2026-11-04T18:28:19.550053+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "c13431e2-5e75-4cb3-9d9b-79ccd818f12c",
@@ -213,7 +264,10 @@
   "file_path": "files/c13431e2-5e75-4cb3-9d9b-79ccd818f12c.pdf",
   "cover_path": "covers/c13431e2-5e75-4cb3-9d9b-79ccd818f12c.jpg",
   "page_count": 2,
-  "created_at": "2026-11-04T18:28:20.313958+00:00"
+  "created_at": "2026-11-04T18:28:20.313958+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "9fc8b985-eddc-4010-945a-385b1e6c747c",
@@ -225,7 +279,10 @@
   "file_path": "files/9fc8b985-eddc-4010-945a-385b1e6c747c.pdf",
   "cover_path": "covers/9fc8b985-eddc-4010-945a-385b1e6c747c.jpg",
   "page_count": 2,
-  "created_at": "2026-11-04T18:27:16.668038+00:00"
+  "created_at": "2026-11-04T18:27:16.668038+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "9b16140d-355c-46be-b648-761d89affa5c",
@@ -237,7 +294,10 @@
   "file_path": "files/9b16140d-355c-46be-b648-761d89affa5c-20260911.pdf",
   "cover_path": "covers/9b16140d-355c-46be-b648-761d89affa5c-20260911.jpg",
   "page_count": 2,
-  "created_at": "2026-11-04T18:27:12.972343+00:00"
+  "created_at": "2026-11-04T18:27:12.972343+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "7c638d62-4b67-4356-9eb9-4d6f4523b7c6",
@@ -249,7 +309,10 @@
   "file_path": "files/7c638d62-4b67-4356-9eb9-4d6f4523b7c6-20260911.pdf",
   "cover_path": "covers/7c638d62-4b67-4356-9eb9-4d6f4523b7c6-20260911.jpg",
   "page_count": 2,
-  "created_at": "2026-11-04T18:27:11.424002+00:00"
+  "created_at": "2026-11-04T18:27:11.424002+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "b413c219-e0af-4de1-aa8d-6c29bccb17c4",
@@ -261,7 +324,10 @@
   "file_path": "files/b413c219-e0af-4de1-aa8d-6c29bccb17c4.pdf",
   "cover_path": "covers/b413c219-e0af-4de1-aa8d-6c29bccb17c4.jpg",
   "page_count": 2,
-  "created_at": "2026-11-04T18:27:16.668092+00:00"
+  "created_at": "2026-11-04T18:27:16.668092+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "a6f2a2f1-0870-4c01-b52a-3db11d22251b",
@@ -273,7 +339,10 @@
   "file_path": "files/a6f2a2f1-0870-4c01-b52a-3db11d22251b.pdf",
   "cover_path": "covers/a6f2a2f1-0870-4c01-b52a-3db11d22251b.jpg",
   "page_count": 2,
-  "created_at": "2026-11-04T18:27:14.392878+00:00"
+  "created_at": "2026-11-04T18:27:14.392878+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "9d7561de-6eb3-48b2-9840-a1f2784f9289",
@@ -285,7 +354,10 @@
   "file_path": "files/9d7561de-6eb3-48b2-9840-a1f2784f9289.pdf",
   "cover_path": "covers/9d7561de-6eb3-48b2-9840-a1f2784f9289.jpg",
   "page_count": 2,
-  "created_at": "2026-11-04T18:27:14.265393+00:00"
+  "created_at": "2026-11-04T18:27:14.265393+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "8ef5523f-20c6-4476-80f6-c87ed5392e23",
@@ -297,7 +369,10 @@
   "file_path": "files/8ef5523f-20c6-4476-80f6-c87ed5392e23.pdf",
   "cover_path": "covers/8ef5523f-20c6-4476-80f6-c87ed5392e23.jpg",
   "page_count": 2,
-  "created_at": "2026-11-04T18:27:13.218235+00:00"
+  "created_at": "2026-11-04T18:27:13.218235+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "800f1395-d21e-43f8-a703-50fd625aa2a9",
@@ -309,7 +384,10 @@
   "file_path": "files/800f1395-d21e-43f8-a703-50fd625aa2a9.pdf",
   "cover_path": "covers/800f1395-d21e-43f8-a703-50fd625aa2a9.jpg",
   "page_count": 2,
-  "created_at": "2026-11-04T18:27:12.403299+00:00"
+  "created_at": "2026-11-04T18:27:12.403299+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "7cd9cf66-9073-4ebc-abaf-0df74f6d7a20",
@@ -321,7 +399,10 @@
   "file_path": "files/7cd9cf66-9073-4ebc-abaf-0df74f6d7a20.pdf",
   "cover_path": "covers/7cd9cf66-9073-4ebc-abaf-0df74f6d7a20.jpg",
   "page_count": 2,
-  "created_at": "2026-11-04T18:27:10.664754+00:00"
+  "created_at": "2026-11-04T18:27:10.664754+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "5cb95848-9bb4-4b31-a5da-483e72bdcc39",
@@ -333,7 +414,10 @@
   "file_path": "files/5cb95848-9bb4-4b31-a5da-483e72bdcc39.pdf",
   "cover_path": "covers/5cb95848-9bb4-4b31-a5da-483e72bdcc39.jpg",
   "page_count": 2,
-  "created_at": "2026-11-04T18:26:08.281614+00:00"
+  "created_at": "2026-11-04T18:26:08.281614+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "62e07397-1ccf-4326-8177-a94653339cff",
@@ -345,7 +429,10 @@
   "file_path": "files/62e07397-1ccf-4326-8177-a94653339cff.pdf",
   "cover_path": "covers/62e07397-1ccf-4326-8177-a94653339cff.jpg",
   "page_count": 2,
-  "created_at": "2026-11-04T18:26:06.456295+00:00"
+  "created_at": "2026-11-04T18:26:06.456295+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "7ad01c3a-c7a2-4128-8520-68bc1e89940f",
@@ -357,7 +444,10 @@
   "file_path": "files/7ad01c3a-c7a2-4128-8520-68bc1e89940f-20260911.pdf",
   "cover_path": "covers/7ad01c3a-c7a2-4128-8520-68bc1e89940f-20260911.jpg",
   "page_count": 2,
-  "created_at": "2026-11-04T18:27:14.597092+00:00"
+  "created_at": "2026-11-04T18:27:14.597092+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "9f8b204a-989c-46f0-913e-06a9e7c9dde3",
@@ -369,7 +459,10 @@
   "file_path": "files/9f8b204a-989c-46f0-913e-06a9e7c9dde3-20260911.pdf",
   "cover_path": "covers/9f8b204a-989c-46f0-913e-06a9e7c9dde3-20260911.jpg",
   "page_count": 2,
-  "created_at": "2026-11-04T18:27:13.997272+00:00"
+  "created_at": "2026-11-04T18:27:13.997272+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "5a154633-9459-4f68-8ecf-52eee9f3bb2a",
@@ -381,7 +474,10 @@
   "file_path": "files/5a154633-9459-4f68-8ecf-52eee9f3bb2a-20260911.pdf",
   "cover_path": "covers/5a154633-9459-4f68-8ecf-52eee9f3bb2a-20260911.jpg",
   "page_count": 2,
-  "created_at": "2026-11-04T18:26:06.496469+00:00"
+  "created_at": "2026-11-04T18:26:06.496469+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "4f3dfa42-d0ee-47c5-b0d7-6f7880133ee9",
@@ -393,7 +489,10 @@
   "file_path": "files/4f3dfa42-d0ee-47c5-b0d7-6f7880133ee9.pdf",
   "cover_path": "covers/4f3dfa42-d0ee-47c5-b0d7-6f7880133ee9.jpg",
   "page_count": 1,
-  "created_at": "2026-11-04T18:26:06.064557+00:00"
+  "created_at": "2026-11-04T18:26:06.064557+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "697b991a-4f4b-4473-8dd7-25ff476ba366",
@@ -405,7 +504,10 @@
   "file_path": "files/697b991a-4f4b-4473-8dd7-25ff476ba366.pdf",
   "cover_path": "covers/697b991a-4f4b-4473-8dd7-25ff476ba366.jpg",
   "page_count": 2,
-  "created_at": "2026-11-04T18:26:06.281311+00:00"
+  "created_at": "2026-11-04T18:26:06.281311+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "37255ed8-4432-43d1-9464-6c3a07b25fb3",
@@ -417,7 +519,10 @@
   "file_path": "files/37255ed8-4432-43d1-9464-6c3a07b25fb3.pdf",
   "cover_path": "covers/37255ed8-4432-43d1-9464-6c3a07b25fb3.jpg",
   "page_count": 2,
-  "created_at": "2026-11-04T18:26:04.573155+00:00"
+  "created_at": "2026-11-04T18:26:04.573155+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "39fd8c02-79c4-4b72-bfb2-6ab54c2423fd",
@@ -429,7 +534,10 @@
   "file_path": "files/39fd8c02-79c4-4b72-bfb2-6ab54c2423fd.pdf",
   "cover_path": "covers/39fd8c02-79c4-4b72-bfb2-6ab54c2423fd.jpg",
   "page_count": 2,
-  "created_at": "2026-11-04T18:26:04.297484+00:00"
+  "created_at": "2026-11-04T18:26:04.297484+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "6cbe8762-b0f9-4588-9a57-8dc9d79188fe",
@@ -441,7 +549,10 @@
   "file_path": "files/6cbe8762-b0f9-4588-9a57-8dc9d79188fe.pdf",
   "cover_path": "covers/6cbe8762-b0f9-4588-9a57-8dc9d79188fe.jpg",
   "page_count": 2,
-  "created_at": "2026-11-04T18:27:09.587373+00:00"
+  "created_at": "2026-11-04T18:27:09.587373+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "5e2da2ef-a2f4-4f70-a210-dad46e521b4b",
@@ -453,7 +564,10 @@
   "file_path": "files/5e2da2ef-a2f4-4f70-a210-dad46e521b4b.pdf",
   "cover_path": "covers/5e2da2ef-a2f4-4f70-a210-dad46e521b4b.jpg",
   "page_count": 2,
-  "created_at": "2026-11-04T18:26:06.208812+00:00"
+  "created_at": "2026-11-04T18:26:06.208812+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "38142be8-cfe7-424a-8d35-b5860d1ccb47",
@@ -465,7 +579,10 @@
   "file_path": "files/38142be8-cfe7-424a-8d35-b5860d1ccb47.pdf",
   "cover_path": "covers/38142be8-cfe7-424a-8d35-b5860d1ccb47.jpg",
   "page_count": 2,
-  "created_at": "2026-11-04T18:26:05.017352+00:00"
+  "created_at": "2026-11-04T18:26:05.017352+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "176a91f3-cbdf-4c44-8c3f-987c16b19c5b",
@@ -477,7 +594,10 @@
   "file_path": "files/176a91f3-cbdf-4c44-8c3f-987c16b19c5b.pdf",
   "cover_path": "covers/176a91f3-cbdf-4c44-8c3f-987c16b19c5b.jpg",
   "page_count": 2,
-  "created_at": "2026-11-04T18:26:03.445498+00:00"
+  "created_at": "2026-11-04T18:26:03.445498+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "84d82139-0ec8-4ef1-beeb-48889b0f5588",
@@ -489,7 +609,10 @@
   "file_path": "files/84d82139-0ec8-4ef1-beeb-48889b0f5588-20261128.pdf",
   "cover_path": "covers/84d82139-0ec8-4ef1-beeb-48889b0f5588-20261128.jpg",
   "page_count": 2,
-  "created_at": "2026-11-04T18:27:11.966859+00:00"
+  "created_at": "2026-11-04T18:27:11.966859+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "4c03ccf8-8362-438f-9960-7acad6a786fe",
@@ -501,7 +624,10 @@
   "file_path": "files/4c03ccf8-8362-438f-9960-7acad6a786fe-20261128.pdf",
   "cover_path": "covers/4c03ccf8-8362-438f-9960-7acad6a786fe-20261128.jpg",
   "page_count": 2,
-  "created_at": "2026-11-04T18:26:04.344079+00:00"
+  "created_at": "2026-11-04T18:26:04.344079+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "3b1dbcc4-51fe-44f6-901f-5a211e069a2f",
@@ -513,7 +639,10 @@
   "file_path": "files/3b1dbcc4-51fe-44f6-901f-5a211e069a2f-20261128.pdf",
   "cover_path": "covers/3b1dbcc4-51fe-44f6-901f-5a211e069a2f-20261128.jpg",
   "page_count": 2,
-  "created_at": "2026-11-04T18:26:05.278074+00:00"
+  "created_at": "2026-11-04T18:26:05.278074+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "1ea641a2-6e73-45e7-92fc-5203c71a8623",
@@ -525,7 +654,10 @@
   "file_path": "files/1ea641a2-6e73-45e7-92fc-5203c71a8623.pdf",
   "cover_path": "covers/1ea641a2-6e73-45e7-92fc-5203c71a8623.jpg",
   "page_count": 2,
-  "created_at": "2026-11-04T18:26:02.680248+00:00"
+  "created_at": "2026-11-04T18:26:02.680248+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "29f3abd7-93b4-4711-8339-a8ae8301e054",
@@ -537,7 +669,10 @@
   "file_path": "files/29f3abd7-93b4-4711-8339-a8ae8301e054.pdf",
   "cover_path": "covers/29f3abd7-93b4-4711-8339-a8ae8301e054.jpg",
   "page_count": 2,
-  "created_at": "2026-11-04T18:26:02.212931+00:00"
+  "created_at": "2026-11-04T18:26:02.212931+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "3717b5c0-3221-43d7-81cb-b43de2169bcf",
@@ -549,7 +684,10 @@
   "file_path": "files/3717b5c0-3221-43d7-81cb-b43de2169bcf.pdf",
   "cover_path": "covers/3717b5c0-3221-43d7-81cb-b43de2169bcf.jpg",
   "page_count": 2,
-  "created_at": "2026-11-04T18:26:02.634697+00:00"
+  "created_at": "2026-11-04T18:26:02.634697+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "246f2e9e-17ee-47dc-84f3-bd8fbe685b18",
@@ -561,7 +699,10 @@
   "file_path": "files/246f2e9e-17ee-47dc-84f3-bd8fbe685b18.pdf",
   "cover_path": "covers/246f2e9e-17ee-47dc-84f3-bd8fbe685b18.jpg",
   "page_count": 1,
-  "created_at": "2026-11-04T18:26:02.588439+00:00"
+  "created_at": "2026-11-04T18:26:02.588439+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "3506bc24-44cf-491b-8760-5acb27af78fb",
@@ -573,7 +714,10 @@
   "file_path": "files/3506bc24-44cf-491b-8760-5acb27af78fb.pdf",
   "cover_path": "covers/3506bc24-44cf-491b-8760-5acb27af78fb.jpg",
   "page_count": 2,
-  "created_at": "2026-11-04T18:26:02.28063+00:00"
+  "created_at": "2026-11-04T18:26:02.28063+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "a8aeb945-8979-4a25-86e5-4b4ebc8323f6",
@@ -585,7 +729,10 @@
   "file_path": "files/a8aeb945-8979-4a25-86e5-4b4ebc8323f6.pdf",
   "cover_path": "covers/a8aeb945-8979-4a25-86e5-4b4ebc8323f6.jpg",
   "page_count": 73,
-  "created_at": "2026-11-16T17:16:07.148081+00:00"
+  "created_at": "2026-11-16T17:16:07.148081+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "5af4e9f2-a7ce-48e3-9453-633d21b20525",
@@ -597,7 +744,10 @@
   "file_path": "files/5af4e9f2-a7ce-48e3-9453-633d21b20525.pdf",
   "cover_path": "covers/5af4e9f2-a7ce-48e3-9453-633d21b20525.jpg",
   "page_count": 97,
-  "created_at": "2026-11-16T17:16:07.148081+00:00"
+  "created_at": "2026-11-16T17:16:07.148081+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "a4051372-fcc1-4a64-8394-5d7c75d04fa8",
@@ -609,7 +759,10 @@
   "file_path": "files/a4051372-fcc1-4a64-8394-5d7c75d04fa8.pdf",
   "cover_path": "covers/a4051372-fcc1-4a64-8394-5d7c75d04fa8.jpg",
   "page_count": 68,
-  "created_at": "2026-11-16T17:16:07.148081+00:00"
+  "created_at": "2026-11-16T17:16:07.148081+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "5eda0ca7-6c02-4172-9882-6e4e21a8a13b",
@@ -621,7 +774,10 @@
   "file_path": "files/5eda0ca7-6c02-4172-9882-6e4e21a8a13b.pdf",
   "cover_path": "covers/5eda0ca7-6c02-4172-9882-6e4e21a8a13b.jpg",
   "page_count": 76,
-  "created_at": "2026-11-16T17:16:07.148081+00:00"
+  "created_at": "2026-11-16T17:16:07.148081+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "01909196-a1e6-464b-82d0-91b45f2d75c9",
@@ -633,7 +789,10 @@
   "file_path": "files/01909196-a1e6-464b-82d0-91b45f2d75c9-20260911.pdf",
   "cover_path": "covers/01909196-a1e6-464b-82d0-91b45f2d75c9-20260911.jpg",
   "page_count": 2,
-  "created_at": "2026-11-04T18:26:04.064249+00:00"
+  "created_at": "2026-11-04T18:26:04.064249+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "7d5c088b-1ce8-4843-a06e-466d3dd0e220",
@@ -645,7 +804,10 @@
   "file_path": "files/7d5c088b-1ce8-4843-a06e-466d3dd0e220.pdf",
   "cover_path": "covers/7d5c088b-1ce8-4843-a06e-466d3dd0e220.jpg",
   "page_count": 37,
-  "created_at": "2026-11-16T17:16:07.148081+00:00"
+  "created_at": "2026-11-16T17:16:07.148081+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "af595d36-9a69-4c55-8dbe-d88d7fee856b",
@@ -657,7 +819,10 @@
   "file_path": "files/af595d36-9a69-4c55-8dbe-d88d7fee856b.pdf",
   "cover_path": "covers/af595d36-9a69-4c55-8dbe-d88d7fee856b.jpg",
   "page_count": 76,
-  "created_at": "2026-11-16T17:16:07.148081+00:00"
+  "created_at": "2026-11-16T17:16:07.148081+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "23e11d6b-8199-485c-8cb6-a1c400ea344c",
@@ -669,7 +834,10 @@
   "file_path": "files/23e11d6b-8199-485c-8cb6-a1c400ea344c.pdf",
   "cover_path": "covers/23e11d6b-8199-485c-8cb6-a1c400ea344c.jpg",
   "page_count": 142,
-  "created_at": "2026-11-22T02:13:30.47322+00:00"
+  "created_at": "2026-11-22T02:13:30.47322+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "38dab242-c0e8-4c4c-adec-185edb5102c0",
@@ -681,7 +849,10 @@
   "file_path": "fidus-pro-5.12-38dab242-c0e8-4c4c-adec-185edb5102c0.pdf",
   "cover_path": "covers/fidus-pro-5.12-38dab242-c0e8-4c4c-adec-185edb5102c0.jpg",
   "page_count": 2,
-  "created_at": "2026-11-22T03:58:56.017598+00:00"
+  "created_at": "2026-11-22T03:58:56.017598+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "78857193-e96a-4f60-998d-bc54fded3746",
@@ -693,7 +864,10 @@
   "file_path": "files/78857193-e96a-4f60-998d-bc54fded3746-20260129.pdf",
   "cover_path": "covers/78857193-e96a-4f60-998d-bc54fded3746-20260129.jpg",
   "page_count": 2,
-  "created_at": "2026-11-04T18:27:11.05129+00:00"
+  "created_at": "2026-11-04T18:27:11.05129+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "723d3bc6-c72c-496e-8d4f-a34edac9d718",
@@ -705,7 +879,10 @@
   "file_path": "files/723d3bc6-c72c-496e-8d4f-a34edac9d718-20260129.pdf",
   "cover_path": "covers/723d3bc6-c72c-496e-8d4f-a34edac9d718-20260129.jpg",
   "page_count": 2,
-  "created_at": "2026-11-04T18:27:10.519287+00:00"
+  "created_at": "2026-11-04T18:27:10.519287+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "018aaeb8-6416-43eb-8e79-29685b5c487c",
@@ -717,7 +894,10 @@
   "file_path": "files/018aaeb8-6416-43eb-8e79-29685b5c487c-20260911.pdf",
   "cover_path": "covers/018aaeb8-6416-43eb-8e79-29685b5c487c-20260911.jpg",
   "page_count": 2,
-  "created_at": "2026-11-04T18:26:02.494752+00:00"
+  "created_at": "2026-11-04T18:26:02.494752+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "edec51d8-3ea8-4507-ae98-d37a6bc344bb",
@@ -729,7 +909,10 @@
   "file_path": "files/edec51d8-3ea8-4507-ae98-d37a6bc344bb-20260911.pdf",
   "cover_path": "covers/edec51d8-3ea8-4507-ae98-d37a6bc344bb-20260911.jpg",
   "page_count": 2,
-  "created_at": "2026-11-04T18:28:22.591718+00:00"
+  "created_at": "2026-11-04T18:28:22.591718+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "49cb9099-2171-490c-ac22-b5f10619e19a",
@@ -741,7 +924,10 @@
   "file_path": "files/49cb9099-2171-490c-ac22-b5f10619e19a-20261128.pdf",
   "cover_path": "covers/49cb9099-2171-490c-ac22-b5f10619e19a-20261128.jpg",
   "page_count": 2,
-  "created_at": "2026-11-04T18:26:04.550682+00:00"
+  "created_at": "2026-11-04T18:26:04.550682+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "bd598645-5c2f-4467-b40c-26480a774bf7",
@@ -753,7 +939,10 @@
   "file_path": "files/bd598645-5c2f-4467-b40c-26480a774bf7-20261128.pdf",
   "cover_path": "covers/bd598645-5c2f-4467-b40c-26480a774bf7-20261128.jpg",
   "page_count": 2,
-  "created_at": "2026-11-04T18:28:19.203873+00:00"
+  "created_at": "2026-11-04T18:28:19.203873+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  },
  {
   "id": "1a1e7af8-1d20-4168-a95f-facd36f5380b",
@@ -765,6 +954,9 @@
   "file_path": "files/1a1e7af8-1d20-4168-a95f-facd36f5380b-20261128.pdf",
   "cover_path": "covers/1a1e7af8-1d20-4168-a95f-facd36f5380b-20261128.jpg",
   "page_count": 2,
-  "created_at": "2026-11-28T00:46:11.599911+00:00"
+  "created_at": "2026-11-28T00:46:11.599911+00:00",
+  "source_id": null,
+  "source_rev": null,
+  "file_sha256": null
  }
 ]

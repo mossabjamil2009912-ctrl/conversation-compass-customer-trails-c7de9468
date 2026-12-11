@@ -33,6 +33,7 @@ export function CatalogAssistant({ launcher, side = "left" }: { launcher?: (open
   const [playing, setPlaying] = useState<number | null>(null);
   const endRef = useRef<HTMLDivElement>(null);
   const srRef = useRef<{ stop: () => void } | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => { endRef.current?.scrollIntoView({ behavior: "smooth" }); }, [msgs, busy]);
   useEffect(() => { if ("speechSynthesis" in window) window.speechSynthesis.getVoices(); }, []);
@@ -46,6 +47,8 @@ export function CatalogAssistant({ launcher, side = "left" }: { launcher?: (open
 
   function stopAudio() {
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    audioRef.current?.pause();
+    audioRef.current = null;
     setPlaying(null);
   }
   function closeAssistant() {
@@ -58,9 +61,22 @@ export function CatalogAssistant({ launcher, side = "left" }: { launcher?: (open
     setViewing(null);
     setOpen(false);
   }
-  function speak(text: string, idx: number) {
+  async function speak(text: string, idx: number) {
     stopAudio();
-    if (!("speechSynthesis" in window)) return;
+    setPlaying(idx);
+    const done = () => setPlaying((p) => (p === idx ? null : p));
+    try {
+      const r = await fetch("/api/public/assistant-speech", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: spokenText(text) }) });
+      if (!r.ok) throw new Error("speech");
+      const url = URL.createObjectURL(await r.blob());
+      const a = new Audio(url);
+      audioRef.current = a;
+      a.onended = () => { URL.revokeObjectURL(url); done(); };
+      a.onerror = done;
+      await a.play();
+      return;
+    } catch { /* fall back to the device voice */ }
+    if (!("speechSynthesis" in window)) { done(); return; }
     const { voice, pitch } = pickMaleVoice(window.speechSynthesis.getVoices());
     const u = new SpeechSynthesisUtterance(spokenText(text));
     if (voice) { u.voice = voice; u.lang = voice.lang; } else u.lang = "ar-SA";

@@ -61,3 +61,5 @@ use the editor.
 - The customer path (`/customer`) shows its own Back button only when it was opened from inside «إدارة المسارات» (`customer-path.ts` flags) or while a back layer is open (`useBackLayerCount` in `use-back-layer.ts`); one tap closes the open layer and the last tap reopens the paths hub. Why: public customer entry must keep no way to leave the app, while staff return one step at a time.
 - Product-library imports retain verified local asset pointers and a typed manifest shared by browsing and assistant delivery; staff replacements win. Why: source assets are project-scoped and missing storage files must not produce broken links.
 
+
+- Deye station views fetch provider history and device measurements through deye.server/deye-data; normalize measured flow signs once, preserve raw keys, and never derive battery kWh capacity from live voltage. Why: complete monitoring without estimated values.

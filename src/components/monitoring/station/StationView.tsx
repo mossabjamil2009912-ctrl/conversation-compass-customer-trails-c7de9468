@@ -174,6 +174,7 @@ function Devices({ get, id, only }: { get: Get; id: string; only: "all" | "batte
         {d.battery && <Row l="البطارية" v={`${f(d.battery.soc, 0)}% · ${stationText(d.battery.kw, "kW")} `} />}
       </>}
     </div>
+    {d.measurements?.length ? <details className="mt-3"><summary className="cursor-pointer text-xs font-bold">جميع القراءات المقاسة ({d.measurements.length})</summary><div className="mt-2 grid grid-cols-2 gap-1.5 sm:grid-cols-3">{d.measurements.map(m => <Row key={m.key} l={m.key} v={m.value ? `${m.value} ${m.unit}` : "—"} />)}</div></details> : null}
   </details>)}</div>;
 }
 function Row({ l, v }: { l: string; v: string }) { return <div className="min-w-0 rounded-lg bg-muted/50 px-2 py-1.5"><p className="truncate text-[11px] text-muted-foreground">{l}</p><p className="truncate text-sm font-bold" dir="ltr">{v}</p></div>; }

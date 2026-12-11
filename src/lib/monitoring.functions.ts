@@ -134,7 +134,8 @@ export const stationView = createServerFn({ method: "POST" })
     try {
       if (sys.brand === "deye") {
         const { deyeView } = await import("./telemetry/deye-view.server");
-        return await deyeView(data.systemId, sys.station_id, data.part, data.range, data.date);
+        const result = await deyeView(data.systemId, sys.station_id, data.part, data.range, data.date);
+        return data.publicRead && "overview" in result ? { ...result, overview: { ...result.overview, address: "", lat: null, lng: null } } : result;
       }
       const S = await import("./telemetry/solis.server");
       if (data.part === "overview") {

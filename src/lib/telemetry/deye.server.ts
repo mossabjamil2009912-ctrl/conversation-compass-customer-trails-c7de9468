@@ -1,10 +1,11 @@
 // Deye Cloud OpenAPI (developer.deyecloud.com, EMEA/APAC data center). The token is cached per server instance.
 import { createHash } from "node:crypto";
 import type { Reading } from "./types";
+import { deyeDevice, deyeFlow, deyeNum, deyeRows, type DeyeRecord } from "./deye-data";
 
 const BASE = "https://eu1-developer.deyecloud.com";
 let token: { value: string; until: number } | null = null;
-const num = (v: unknown): number | null => { const n = Number(v); return v != null && v !== "" && Number.isFinite(n) ? n : null; };
+const num = deyeNum;
 
 async function accessToken(): Promise<string> {
   if (token && token.until > Date.now()) return token.value;
@@ -21,7 +22,7 @@ async function accessToken(): Promise<string> {
   return token.value;
 }
 
-async function call(path: string, body: object): Promise<Record<string, unknown>> {
+export async function deyeCall(path: string, body: object): Promise<Record<string, unknown>> {
   const res = await fetch(BASE + path, {
     method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${await accessToken()}` },
     body: JSON.stringify(body),
@@ -35,7 +36,7 @@ async function call(path: string, body: object): Promise<Record<string, unknown>
 export async function deyeStations(): Promise<{ id: string; name: string; capacityKwp: number | null }[]> {
   const out: { id: string; name: string; capacityKwp: number | null }[] = [];
   for (let page = 1; page <= 20; page++) {
-    const d = await call("/v1.0/station/list", { page, size: 100 });
+    const d = await deyeCall("/v1.0/station/list", { page, size: 100 });
     const list = Array.isArray(d["stationList"]) ? (d["stationList"] as Record<string, unknown>[]) : [];
     for (const r of list) out.push({ id: String(r["id"]), name: String(r["name"] ?? r["stationName"] ?? ""), capacityKwp: num(r["installedCapacity"]) });
     if (out.length >= Number(d["total"] ?? 0) || list.length < 100) break;
@@ -45,17 +46,37 @@ export async function deyeStations(): Promise<{ id: string; name: string; capaci
 
 /** Latest measured values of one Deye Cloud station; missing fields stay null. */
 export async function deyeReading(stationId: string): Promise<Reading> {
-  const d = await call("/v1.0/station/latest", { stationId: Number(stationId) });
+  const d = await deyeCall("/v1.0/station/latest", { stationId: Number(stationId) });
   const kw = (v: unknown) => { const n = num(v); return n == null ? null : n / 1000; };
   const ts = num(d["lastUpdateTime"]);
   return {
     ts: new Date(ts ? (ts < 1e12 ? ts * 1000 : ts) : Date.now()).toISOString(),
     pvKw: kw(d["generationPower"]),
     loadKw: kw(d["consumptionPower"]),
-    gridKw: kw(d["gridPower"] ?? d["purchasePower"]),
+    gridKw: deyeFlow(d).gridKw,
     soc: num(d["batterySOC"] ?? d["batterySoc"]),
     batteryV: null,
     dayPvKwh: null,
     faults: [],
   };
+}
+
+
+export async function deyeHistory(stationId: string, granularity: number, startAt: string, endAt: string): Promise<DeyeRecord[]> {
+  const d = await deyeCall("/v1.0/station/history", { stationId: Number(stationId), granularity, startAt, endAt });
+  return deyeRows(d["stationDataItems"]);
+}
+export async function deyeDevices(stationId: string) {
+  const d = await deyeCall("/v1.0/station/device", { stationIds: [Number(stationId)] });
+  const rows = deyeRows(d["deviceListItems"]);
+  const latest: DeyeRecord[] = [];
+  const invs = rows.filter(r => r["deviceType"] !== "COLLECTOR");
+  for (let i = 0; i < invs.length; i += 10) {
+    const result = await deyeCall("/v1.0/device/latest", { deviceList: invs.slice(i, i + 10).map(r => String(r["deviceSn"])), deviceType: "INVERTER" });
+    latest.push(...deyeRows(result["deviceDataList"]));
+  }
+  return rows.map(r => deyeDevice(r, latest.find(d => d["deviceSn"] === r["deviceSn"])));
+}
+export function deyeLocalDay(timezone = "Asia/Aden") {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: timezone, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 }

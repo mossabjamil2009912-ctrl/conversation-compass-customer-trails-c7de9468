@@ -146,6 +146,7 @@ export async function solisChart(id: string, range: Range, date: string): Promis
 }
 
 export type Device = {
+  measurements?: { key: string; value: string; unit: string }[];
   kind: "inverter" | "logger"; sn: string; model: string; state: number; powerKw: number | null; dayKwh: number | null; totalKwh: number | null; tempC: number | null;
   strings: { n: number; v: number | null; a: number | null; w: number | null }[];
   phases: { n: number; v: number | null; a: number | null }[]; freq: number | null;

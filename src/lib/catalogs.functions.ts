@@ -2,6 +2,7 @@
 // Tables catalog_* are server-only; files live in the private "catalogs" storage bucket.
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { libraryEntries, libraryEntry } from "@/lib/catalog-library";
 
 const BUCKET = "catalogs";
 
@@ -20,6 +21,8 @@ export type CatalogItem = {
   page_count: number;
   created_at: string;
   cover_url: string | null;
+  doc_type?: string;
+  media_type?: string;
 };
 
 
@@ -34,8 +37,14 @@ export const listCatalogs = createServerFn({ method: "GET" }).handler(async () =
   const catalogs: CatalogItem[] = list.map((r) => ({
     id: r.id, title: r.title, description: r.description, keywords: r.keywords,
     category_id: r.category_id, language: r.language, page_count: r.page_count, created_at: r.created_at,
-    cover_url: r.cover_path ? `/api/public/catalog-cover?id=${r.id}` : null,
+    cover_url: (!r.file_sha256 ? libraryEntry(r.id)?.cover_url : null) ?? (r.cover_path ? `/api/public/catalog-cover?id=${r.id}` : null),
+    doc_type: libraryEntry(r.id)?.doc_type ?? (/دليل|manual/i.test(r.title) ? "manual" : "datasheet"),
+    media_type: "pdf",
   }));
+  const stored = new Set(catalogs.map((c) => c.id));
+  for (const entry of libraryEntries) {
+    if (!stored.has(entry.id)) catalogs.push({ ...entry, category_id: null });
+  }
   return { categories: cats ?? [], catalogs };
 });
 
@@ -43,29 +52,41 @@ export const getCatalog = createServerFn({ method: "POST" })
   .inputValidator((d) => z.object({ id: z.string().uuid() }).parse(d))
   .handler(async ({ data }) => {
     const { supabaseAdmin: sb } = await import("@/lib/db.server");
-    const { data: row } = await sb.from("catalogs").select("id,title,file_path").eq("id", data.id).maybeSingle();
+    const { data: row, error } = await sb.from("catalogs").select("id,title,file_path,file_sha256").eq("id", data.id).maybeSingle();
+    if (error) throw new Error("تعذر قراءة الملف");
+    const entry = libraryEntry(data.id);
+    if (entry && !row?.file_sha256) return { id: entry.id, title: entry.title, file_url: entry.file_url, download_url: entry.media_type === "youtube" ? null : entry.file_url, media_type: entry.media_type };
     if (!row) return null;
     const [{ data: file }, { data: dl }] = await Promise.all([
       sb.storage.from(BUCKET).createSignedUrl(row.file_path, 60 * 60 * 6),
       sb.storage.from(BUCKET).createSignedUrl(row.file_path, 60 * 60 * 6, { download: `${row.title}.pdf` }),
     ]);
-    return { id: row.id, title: row.title, file_url: file?.signedUrl ?? null, download_url: dl?.signedUrl ?? null };
+    return { id: row.id, title: row.title, file_url: file?.signedUrl ?? null, download_url: dl?.signedUrl ?? null, media_type: "pdf" };
   });
 
 /** Assistant: "كتالوج سوليس 50" -> exactly one matching catalog (or a short reason). */
 export const findCatalogFile = createServerFn({ method: "POST" })
-  .inputValidator((d) => z.object({ text: z.string().max(500) }).parse(d))
+  .inputValidator((d) => z.object({ text: z.string().max(500), previous: z.string().max(500).optional() }).parse(d))
   .handler(async ({ data }) => {
-    const { parseCatalogRequest, pickCatalog } = await import("@/lib/catalog-pick");
-    const req = parseCatalogRequest(data.text);
+    const { parseCatalogRequest, pickCatalog, documentType } = await import("@/lib/catalog-pick");
+    const text = parseCatalogRequest(data.text) ? data.text : /^\s*[\d٠-٩۰-۹.]+\s*(?:كيلو|kw|kwh|وات|w)?\s*$/i.test(data.text) && data.previous ? `${data.previous.replace(/[\d٠-٩۰-۹]+(?:\.[\d٠-٩۰-۹]+)?/g, "")} ${data.text}` : data.text;
+    const req = parseCatalogRequest(text);
     if (!req) return null;
     const { supabaseAdmin: sb } = await import("@/lib/db.server");
-    const { data: rows } = await sb.from("catalogs").select("id,title,keywords,created_at,file_path");
-    const r = pickCatalog(rows ?? [], req.brand, req.kw);
+    const { data: rows, error } = await sb.from("catalogs").select("id,title,keywords,created_at,file_path,file_sha256");
+    if (error) throw new Error("تعذر البحث عن الملف");
+    const byId = new Map(libraryEntries.map((entry) => [entry.id, entry]));
+    const candidates = [...libraryEntries];
+    for (const row of rows ?? []) {
+      if (!byId.has(row.id)) candidates.push({ ...row, description: "", brand: "", language: "en", page_count: 0, file_url: "", cover_url: null, doc_type: documentType(row.title), media_type: "pdf" });
+    }
+    const r = pickCatalog(candidates, req.brand, req.kw, documentType(text));
     if (r.kind !== "one") return { kind: r.kind, kw: req.kw, options: r.options } as const;
-    const row = (rows ?? []).find((x) => x.id === r.cat.id)!;
-    const { data: file } = await sb.storage.from(BUCKET).createSignedUrl(row.file_path, 60 * 60);
-    return { kind: "one", kw: req.kw, options: [], id: row.id, title: row.title, url: file?.signedUrl ?? null } as const;
+    const row = (rows ?? []).find((x) => x.id === r.cat.id);
+    const entry = byId.get(r.cat.id);
+    if (entry && !row?.file_sha256) return { kind: "one", kw: req.kw, options: [], id: entry.id, title: entry.title, url: entry.file_url, media_type: entry.media_type } as const;
+    const file = row ? await sb.storage.from(BUCKET).createSignedUrl(row.file_path, 60 * 60) : null;
+    return { kind: "one", kw: req.kw, options: [], id: r.cat.id, title: r.cat.title, url: file?.data?.signedUrl ?? null, media_type: "pdf" } as const;
   });
 
 /* ---------- Staff management (CRM dashboard password) ---------- */

@@ -12,7 +12,7 @@ import { fetchWithQuoteSession } from "@/lib/quote-session-transport";
 import { rememberedAdmin } from "@/lib/remembered-admin";
 import { Button } from "@/components/ui/button";
 
-type Msg = { role: "user" | "assistant"; content: string; file?: { title: string; url: string | null } };
+type Msg = { role: "user" | "assistant"; content: string; file?: { title: string; url: string | null; media_type: string } };
 
 export const OPEN_ASSISTANT_EVENT = "actes:open-assistant";
 
@@ -27,7 +27,7 @@ function speechText(t: string) {
 /** Floating smart assistant for the catalogs: short, direct answers from the catalogs. */
 export function CatalogAssistant({ launcher, side = "left" }: { launcher?: (open: () => void) => ReactNode; side?: "left" | "right" } = {}) {
   const [open, setOpen] = useState(false);
-  const [viewing, setViewing] = useState<{ title: string; url: string } | null>(null);
+  const [viewing, setViewing] = useState<{ title: string; url: string; media_type: string } | null>(null);
   useBackLayer(open, closeAssistant);
   useBackLayer(Boolean(open && viewing), () => setViewing(null));
   const [input, setInput] = useState("");
@@ -126,13 +126,14 @@ export function CatalogAssistant({ launcher, side = "left" }: { launcher?: (open
     setInput("");
     setBusy(true);
     try {
-      const f = await findCatalogFile({ data: { text: q } }).catch(() => null);
+      const previous = msgs.filter((m) => m.role === "user").at(-1)?.content;
+      const f = await findCatalogFile({ data: { text: q, ...(previous ? { previous } : {}) } });
       if (f) {
         const reply: Msg = f.kind === "one"
-          ? { role: "assistant", content: f.url ? `تفضل، هذا كتالوج **${f.title}**:` : `كتالوج **${f.title}** — الملف غير مرفوع بعد.`, file: { title: f.title, url: f.url } }
+          ? { role: "assistant", content: f.url ? `تفضل، **${f.title}**:` : `**${f.title}** — الملف غير متاح حالياً.`, file: { title: f.title, url: f.url, media_type: f.media_type } }
           : f.kind === "ask"
-            ? { role: "assistant", content: `حدد القدرة المطلوبة (بالكيلوواط) لأرسل لك الكتالوج المناسب. المتوفر:\n${f.options.map((o) => `- ${o}`).join("\n")}` }
-            : { role: "assistant", content: f.options.length ? `عذراً، لا يوجد كتالوج بقدرة ${f.kw}. المتوفر:\n${f.options.map((o) => `- ${o}`).join("\n")}` : "عذراً، لا يوجد كتالوج لهذه العلامة حالياً." };
+            ? { role: "assistant", content: `حدد الموديل أو القدرة المطلوبة. المتوفر:\n${f.options.slice(0, 12).map((o) => `- ${o}`).join("\n")}` }
+            : { role: "assistant", content: f.options.length ? `لا يوجد ملف مطابق${f.kw ? ` للقدرة ${f.kw}` : ""}. المتوفر:\n${f.options.slice(0, 12).map((o) => `- ${o}`).join("\n")}` : "لا يوجد ملف من النوع المطلوب لهذه العلامة حالياً." };
         setMsgs((m) => [...m, reply]);
         return;
       }
@@ -197,7 +198,7 @@ export function CatalogAssistant({ launcher, side = "left" }: { launcher?: (open
           <Button type="button" variant="outline" size="icon" onClick={() => setViewing(null)} aria-label="إغلاق الملف والعودة للمحادثة" title="إغلاق الملف والعودة للمحادثة" className="shrink-0"><X /></Button>
         </div>
       )}
-      {viewing && <div className="flex min-h-0 flex-1 flex-col"><PdfView url={viewing.url} autoRotate={false} /></div>}
+      {viewing && <div className="flex min-h-0 flex-1 flex-col">{viewing.media_type === "youtube" ? <iframe src={viewing.url} title={viewing.title} allowFullScreen className="aspect-video w-full border-0" /> : viewing.media_type === "video" ? <video src={viewing.url} controls playsInline className="aspect-video w-full" /> : <PdfView url={viewing.url} autoRotate={false} />}</div>}
       <div className={`flex-1 space-y-3 overflow-y-auto p-3 ${viewing ? "hidden" : ""}`}>
         {msgs.length === 0 && (
           <div className="space-y-3 pt-4 text-center">
@@ -221,8 +222,8 @@ export function CatalogAssistant({ launcher, side = "left" }: { launcher?: (open
                       <div className="mb-2 flex items-center gap-2 text-xs font-semibold"><FileText className="h-4 w-4 shrink-0 text-primary" /><span className="line-clamp-2">{m.file.title}</span></div>
                       {m.file.url ? (
                         <div className="flex gap-2">
-                          <Button size="sm" onClick={() => { const file = m.file; if (file?.url) setViewing({ title: file.title, url: file.url }); }} className="flex-1 gap-1"><Eye className="h-3.5 w-3.5" />فتح</Button>
-                          <a href={m.file.url.includes("?") ? `${m.file.url}&download=${encodeURIComponent(m.file.title + ".pdf")}` : m.file.url} download className="flex flex-1 items-center justify-center gap-1 rounded-lg border border-border px-2 py-1.5 text-xs"><Download className="h-3.5 w-3.5" />تحميل</a>
+                          <Button size="sm" onClick={() => { const file = m.file; if (file?.url) setViewing({ title: file.title, url: file.url, media_type: file.media_type }); }} className="flex-1 gap-1"><Eye className="h-3.5 w-3.5" />فتح</Button>
+                          {m.file.media_type !== "youtube" && <a href={m.file.url} download={`${m.file.title}.${m.file.media_type === "video" ? "mp4" : "pdf"}`} className="flex flex-1 items-center justify-center gap-1 rounded-lg border border-border px-2 py-1.5 text-xs"><Download className="h-3.5 w-3.5" />تحميل</a>}
                         </div>
                       ) : <p className="text-xs text-muted-foreground">الملف غير مرفوع بعد</p>}
                     </div>

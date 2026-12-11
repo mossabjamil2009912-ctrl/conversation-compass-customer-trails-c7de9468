@@ -10,15 +10,17 @@ import { offlineQuery } from "@/lib/offline-cache";
 import { loadCatalogPdf } from "@/lib/catalog-pdf-cache";
 import { PdfView } from "@/components/PdfView";
 import { CatalogAdmin } from "@/components/catalogs/CatalogAdmin";
+import { useBackLayer } from "@/lib/use-back-layer";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/catalogs")({
   validateSearch: (s: Record<string, unknown>) => (typeof s["id"] === "string" ? { id: s["id"] } : {}) as { id?: string },
   head: () => ({
     meta: [
       { title: "مكتبة كتالوجات ACTES — ألواح، انفرترات، بطاريات" },
-      { name: "description", content: "ابحث في كتالوجات منتجات ACTES للطاقة الشمسية واسأل المساعد الذكي عن أي مواصفة بإجابة مختصرة." },
+      { name: "description", content: "كتالوجات منتجات ACTES وأدلة التركيب والشهادات والتوافق والضمان والفيديوهات مع مساعد للعثور على ملف المنتج المناسب." },
       { property: "og:title", content: "مكتبة كتالوجات ACTES" },
-      { property: "og:description", content: "كل كتالوجات الألواح والانفرترات والبطاريات في مكان واحد مع مساعد ذكي." },
+      { property: "og:description", content: "كتالوجات وأدلة وشهادات وفيديوهات الألواح والانفرترات والبطاريات في مكتبة ACTES." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -52,6 +54,7 @@ function Catalogs() {
   const navigate = Route.useNavigate();
   const [q, setQ] = useState("");
   const [brand, setBrand] = useState<string | null>(null);
+  const [kind, setKind] = useState("");
   const [pw, setPw] = useState<string | null>(null);
   const [admin, setAdmin] = useState(false);
   useEffect(() => { setPw(localStorage.getItem("actes_pw")); }, []);
@@ -60,13 +63,14 @@ function Catalogs() {
   const results = useMemo(() => {
     let list = data?.catalogs ?? [];
     const b = BRANDS.find((x) => x.name === brand);
-    const isManual = (c: { category_id: string | null }) => (c.category_id ? catName.get(c.category_id) ?? "" : "").includes("User Manual");
+    const isManual = (c: { category_id: string | null; doc_type?: string }) => c.doc_type === "manual" || (c.category_id ? catName.get(c.category_id) ?? "" : "").includes("User Manual");
     if (brand === MANUAL) list = list.filter(isManual);
-    else if (b) list = list.filter((c) => !isManual(c) && b.terms.some((t) => c.title.toLowerCase().includes(t)));
+    else if (b) list = list.filter((c) => b.terms.some((t) => `${c.title} ${c.keywords}`.toLowerCase().includes(t)));
+    if (kind) list = list.filter((c) => c.doc_type === kind);
     const words = norm(q).split(/\s+/).filter(Boolean);
     if (words.length) list = list.filter((c) => { const hay = norm(`${c.title} ${c.keywords} ${c.description}`); return words.every((w) => hay.includes(w)); });
     return [...list].sort((a, b2) => a.title.localeCompare(b2.title, "ar"));
-  }, [data, q, brand, catName]);
+  }, [data, q, brand, kind, catName]);
 
   const open = (id: string | null) => navigate({ search: id ? { id } : {}, replace: false });
 
@@ -94,6 +98,9 @@ function Catalogs() {
           <Chip on={!brand} onClick={() => setBrand(null)}>الكل</Chip>
           {BRANDS.map((b) => <Chip key={b.name} on={brand === b.name} onClick={() => setBrand(b.name)}>{b.name}</Chip>)}
           <Chip on={brand === MANUAL} onClick={() => setBrand(MANUAL)}>{MANUAL}</Chip>
+        </div>
+        <div className="mb-5 flex flex-wrap gap-2 sm:justify-center">
+          {[["", "جميع الملفات"], ["datasheet", "الكتالوجات"], ["manual", "الأدلة"], ["guide", "الإرشادات"], ["certificate", "الشهادات"], ["compatibility", "التوافق"], ["warranty", "الضمان"], ["video", "الفيديوهات"]].map(([value, label]) => <Button key={value} size="sm" variant={kind === value ? "default" : "outline"} onClick={() => setKind(value ?? "")}>{label}</Button>)}
         </div>
 
         {isLoading ? (
@@ -135,6 +142,7 @@ function Catalogs() {
 }
 
 function Viewer({ id, onClose }: { id: string; onClose: () => void }) {
+  useBackLayer(true, onClose);
   const fetchOne = useServerFn(getCatalog);
   const { data: c, isLoading } = useQuery(offlineQuery({ queryKey: ["catalog-file", id], queryFn: () => fetchOne({ data: { id } }), staleTime: 60 * 60_000 }));
   // The PDF itself is kept on the device after the first open, so it reopens instantly and offline.
@@ -143,12 +151,13 @@ function Viewer({ id, onClose }: { id: string; onClose: () => void }) {
   useEffect(() => {
     let url: string | null = null, dead = false;
     (async () => {
+      if (c?.media_type && c.media_type !== "pdf") return;
       const blob = await loadCatalogPdf(id, c?.file_url ?? null);
       if (dead) return;
       if (blob) { url = URL.createObjectURL(blob); setLocalUrl(url); } else if (!isLoading) setFileErr(true);
     })();
     return () => { dead = true; if (url) URL.revokeObjectURL(url); };
-  }, [id, c?.file_url, isLoading]);
+  }, [id, c?.file_url, c?.media_type, isLoading]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
@@ -175,7 +184,9 @@ function Viewer({ id, onClose }: { id: string; onClose: () => void }) {
           <button onClick={onClose} aria-label="إغلاق" className="rounded-xl p-2 hover:bg-muted"><X className="h-5 w-5" /></button>
         </div>
         <div className="flex min-h-0 flex-1 flex-col bg-muted">
-          {localUrl ? <PdfView url={localUrl} />
+          {c?.media_type === "youtube" && c.file_url ? <iframe src={c.file_url} title={c.title} allowFullScreen className="aspect-video w-full border-0" />
+            : c?.media_type === "video" && c.file_url ? <video src={c.file_url} controls playsInline className="aspect-video w-full" />
+            : localUrl ? <PdfView url={localUrl} />
             : !fileErr ? <div className="flex h-full items-center justify-center"><Loader2 className="h-8 w-8 animate-spin text-primary" /></div>
             : <p className="p-6 text-center text-muted-foreground">تعذر فتح الكتالوج.</p>}
         </div>

@@ -59,4 +59,5 @@ use the editor.
 - AccessLogin renders the paths hub instead of the root section buttons, with separate Back layers for the hub and its selected entry. Why: navigation must replace the screen and return one level at a time.
 - Sales opens an area picker; `SalesArea` filters dashboard views into conversations/orders/quotes or catalog, with a separate Back layer. Why: catalog navigation stays independent without changing shared administrator authorization.
 - The customer path (`/customer`) shows its own Back button only when it was opened from inside «إدارة المسارات» (`customer-path.ts` flags) or while a back layer is open (`useBackLayerCount` in `use-back-layer.ts`); one tap closes the open layer and the last tap reopens the paths hub. Why: public customer entry must keep no way to leave the app, while staff return one step at a time.
+- Product-library imports retain verified local asset pointers and a typed manifest shared by browsing and assistant delivery; staff replacements win. Why: source assets are project-scoped and missing storage files must not produce broken links.
 

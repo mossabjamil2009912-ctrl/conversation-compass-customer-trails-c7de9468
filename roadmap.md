@@ -1,6 +1,6 @@
 # Roadmap
-- [ ] Restore catalog-site documents, certificates and videos; fix assistant selection/delivery and verify real files. Remaining source records may need an export from the other account.
-- [ ] Connect GitHub API afresh after the 09:20 workspace move.
+- [x] Restore catalog-site documents, certificates and videos; fix assistant selection/delivery and verify real files. 442 library entries (64 catalogs, 226 certificates, 109 datasheets, 53 manuals, 45 guides, 4 videos, 2 warranties, 3 compatibility) with local asset pointers; 17 tests passed and real assistant answers verified for Deye manual, Suntech warranty, Pylontech Fidus 16 and Solis video. Remaining source records may need an export from the other account.
+- [x] Connect GitHub API afresh after the 09:20 workspace move.
 - [x] Correct imported catalog specifications/rules; 23 tests passed and customer manual flow with 2×30kW HV shows a selectable AC Protection Grid option; backup refreshed.
 - [x] Expand assistant with fresh catalog prices, measured station data, app guidance and scoped quote/order/ticket records; administrator chat verified against real price ($4200 Solis 50), real Zhamran power/fault and linking instructions; anonymous private-data request refused. No write actions or unreturned measurements invented.
 - [x] Set Solis accents to orange (not yellow) and Deye accents to blue in station lists and shared details; 8 monitoring tests passed and real station list/header colors verified at 384px without horizontal overflow; layout and status colors preserved.

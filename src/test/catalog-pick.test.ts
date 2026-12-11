@@ -22,4 +22,19 @@ describe("catalog pick", () => {
   it("no catalog for a missing power", () => {
     expect(pickCatalog(cats, "solis", 300).kind).toBe("none");
   });
+  it("recognizes the Arabic Suntech spelling used in the library", () => {
+    expect(parseCatalogRequest("كتالوج سنتك ٧٢٠")).toEqual({ brand: "suntech", kw: 720 });
+  });
+  it("selects a requested manual instead of a datasheet", () => {
+    const r = pickCatalog(cats, "solis", 50, "manual");
+    expect(r.kind === "one" && r.cat.id).toBe("c");
+  });
+  it("handles Deye slash-separated model powers", () => {
+    const r = pickCatalog([{ id: "deye", title: "محول دايا SUN-3K/3.6K/5K/6K", keywords: "" }], "deye", 6);
+    expect(r.kind === "one" && r.cat.id).toBe("deye");
+  });
+  it("selects certificate by explicit brand and a range outside parentheses", () => {
+    const r = pickCatalog([{ id: "cert", title: "S6-EH3P 30–60K Safety", keywords: "", brand: "solis", doc_type: "certificate" }], "solis", 50, "certificate");
+    expect(r.kind === "one" && r.cat.id).toBe("cert");
+  });
 });

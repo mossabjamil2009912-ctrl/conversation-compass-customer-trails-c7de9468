@@ -28,7 +28,7 @@ it("keeps returned order but moves offline stations last", async () => {
   latest: [], days: [], alerts: [{ id: "fault", system_id: "fault-third", kind: "fault", detail: "" }],
  });
  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
- render(<QueryClientProvider client={client}><MonitoringAdmin pw="" readOnly /></QueryClientProvider>);
+ render(<QueryClientProvider client={client}><MonitoringAdmin pw="" readOnly /></QueryClientProvider>); fireEvent.click(await screen.findByRole("button", { name: /Solis/ }));
  const stationOrder = () => screen.getAllByRole("button").filter(b => /healthy-first|offline-second|fault-third/.test(b.textContent ?? "")).map(b => b.textContent?.match(/healthy-first|offline-second|fault-third/)?.[0]);
  await waitFor(() => expect(stationOrder()).toEqual(["healthy-first", "fault-third", "offline-second"]));
  fireEvent.click(screen.getByRole("button", { name: /متوقفة/ }));
@@ -40,7 +40,7 @@ it("keeps returned order but moves offline stations last", async () => {
 it("shows failure details only under the alert filter", async () => {
  api.public.mockResolvedValue({ systems: [{ id: "f", last_seen_at: null, customer_name: "f", customer_phone: "", brand: "solis", station_id: "f" }], latest: [], days: [], alerts: [{ id: "a", system_id: "f", kind: "fault", detail: "عطل الإنفرتر" }] });
  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
- render(<QueryClientProvider client={client}><MonitoringAdmin pw="" readOnly /></QueryClientProvider>);
+ render(<QueryClientProvider client={client}><MonitoringAdmin pw="" readOnly /></QueryClientProvider>); fireEvent.click(await screen.findByRole("button", { name: /Solis/ }));
  await screen.findByRole("button", { name: /^تنبيه/ });
  expect(screen.queryByText("عطل الإنفرتر")).toBeNull();
  fireEvent.click(screen.getByRole("button", { name: /^تنبيه/ }));
@@ -60,7 +60,7 @@ it("reads updated measurements after closing a station", async () => {
  const data = (pv_kw: number, soc: number) => ({ systems: [{ id: "s", customer_name: "station", customer_phone: "", brand: "solis", station_id: "s", last_seen_at: new Date().toISOString() }], latest: [{ system_id: "s", pv_kw, soc, day_pv_kwh: 0.1, ts: "2026-12-11T03:11:20.367Z" }], days: [], alerts: [] });
  api.public.mockResolvedValueOnce(data(0, 32)).mockResolvedValue(data(4.4, 29));
  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
- render(<QueryClientProvider client={client}><MonitoringAdmin pw="" readOnly /></QueryClientProvider>);
+ render(<QueryClientProvider client={client}><MonitoringAdmin pw="" readOnly /></QueryClientProvider>); fireEvent.click(await screen.findByRole("button", { name: /Solis/ }));
  const card = await screen.findByRole("button", { name: /station/ });
  expect(card.textContent).toContain("32 %");
  fireEvent.click(card);

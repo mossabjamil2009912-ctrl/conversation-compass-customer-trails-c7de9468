@@ -4,7 +4,18 @@ import { deyeDeviceDay, deyeEnergy, deyeFlow, deyeHistoryChart, deyeKw, deyeNum,
 import type { Range } from "./solis.server";
 
 /** Called only after stationView verifies access; return measured values, never estimates. */
-export async function deyeView(systemId: string, stationId: string, part: "overview" | "chart" | "devices" | "alarms", range: Range, date: string) {
+const viewCache = new Map<string, { at: number; v: Promise<unknown> }>();
+/** Short server cache so reopening a Deye station is instant; provider data refreshes about every minute. */
+export function deyeView(systemId: string, stationId: string, part: "overview" | "chart" | "devices" | "alarms", range: Range, date: string): ReturnType<typeof deyeViewLive> {
+  const key = `${systemId}:${part}:${range}:${date}`, hit = viewCache.get(key);
+  if (hit && Date.now() - hit.at < 60_000) return hit.v as ReturnType<typeof deyeViewLive>;
+  if (viewCache.size > 300) viewCache.clear();
+  const v = deyeViewLive(systemId, stationId, part, range, date);
+  viewCache.set(key, { at: Date.now(), v });
+  v.catch(() => viewCache.delete(key));
+  return v;
+}
+async function deyeViewLive(systemId: string, stationId: string, part: "overview" | "chart" | "devices" | "alarms", range: Range, date: string) {
   if (part === "devices") return { ok: true as const, devices: await deyeDevices(stationId) };
   if (part === "alarms") {
     const { supabaseAdmin: db } = await import("@/lib/db.server");

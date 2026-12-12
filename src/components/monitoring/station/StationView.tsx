@@ -32,11 +32,11 @@ export function StationView({ systemId, pw, name, expectedDaily, customer, publi
   const fn = useServerFn(stationView);
   const cacheId = publicRead ? `public:${systemId}` : systemId;
   const get = (part: "overview" | "chart" | "devices" | "alarms", range: Range = "day", date = "") => fn({ data: { pw, publicRead, systemId, part, range, date } });
-  const ov = useQuery({ queryKey: ["st-ov", systemId, publicRead], queryFn: () => get("overview"), refetchInterval: 60_000 });
+  const ov = useQuery({ queryKey: ["st-ov", systemId, publicRead], queryFn: () => get("overview"), refetchInterval: 60_000, staleTime: 30_000 });
   const overview = ov.data?.ok ? ov.data.overview : undefined;
   const stationName = name.trim() || overview?.name || "—";
   const o = overview ? { ...overview, name: stationName, address: stationAddress(systemId, overview.address) } : undefined;
-  const al = useQuery({ queryKey: ["st-al", cacheId], queryFn: () => get("alarms"), refetchInterval: 60_000 });
+  const al = useQuery({ queryKey: ["st-al", cacheId], queryFn: () => get("alarms"), refetchInterval: 60_000, staleTime: 30_000 });
   const openAl = (al.data?.ok ? al.data.alarms ?? [] : []).filter((a) => a.open);
   const danger = openAl.some((a) => a.level >= 3);
   const [why, setWhy] = useState(false);
@@ -179,7 +179,7 @@ function Devices({ get, id, only }: { get: Get; id: string; only: "all" | "batte
 }
 function Row({ l, v }: { l: string; v: string }) { return <div className="min-w-0 rounded-lg bg-muted/50 px-2 py-1.5"><p className="truncate text-[11px] text-muted-foreground">{l}</p><p className="truncate text-sm font-bold" dir="ltr">{v}</p></div>; }
 function Alarms({ get, id }: { get: Get; id: string }) {
-  const q = useQuery({ queryKey: ["st-al", id], queryFn: () => get("alarms"), refetchInterval: 60_000 });
+  const q = useQuery({ queryKey: ["st-al", id], queryFn: () => get("alarms"), refetchInterval: 60_000, staleTime: 30_000 });
   if (q.isLoading) return <p role="status" className="text-sm text-muted-foreground">جارٍ التحميل...</p>;
   if (q.data && !q.data.ok) return <p role="alert" className="text-sm text-destructive">{q.data.error}</p>;
   const list = [...(q.data?.ok ? q.data.alarms ?? [] : [])].sort((x, y) => Number(y.open) - Number(x.open) || Date.parse(y.at) - Date.parse(x.at));

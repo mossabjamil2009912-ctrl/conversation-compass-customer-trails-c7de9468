@@ -23,11 +23,11 @@ export function MonitoringAdmin({ pw, readOnly = false }: { pw: string; readOnly
   const list = useServerFn(adminSystems), test = useServerFn(adminTestSystem), save = useServerFn(adminSaveSystem), remove = useServerFn(adminRemoveSystem), sync = useServerFn(adminSyncSolis), syncDeye = useServerFn(adminSyncDeye);
   const [syncMsg, setSyncMsg] = useState("");
   const publicList = useServerFn(publicSystems);
-  const q = useQuery({ queryKey: [readOnly ? "public-systems" : "admin-systems"], queryFn: () => readOnly ? publicList() : list({ data: { pw } }), refetchInterval: 60_000 });
+  const q = useQuery({ queryKey: [readOnly ? "public-systems" : "admin-systems"], queryFn: () => readOnly ? publicList() : list({ data: { pw } }), refetchInterval: 60_000, staleTime: 30_000, placeholderData: (prev) => prev });
   const [adding, setAdding] = useState(false), [open, setOpen] = useState<string | null>(null), [filter, setFilter] = useState<Filter>("all"), [brandF, setBrandF] = useState<Brand | null>(null);
   const [form, setForm] = useState({ name: "", phone: "", brand: "deye" as Brand, stationId: "", serial: "", expected: "", tariff: "" });
   const [msg, setMsg] = useState(""), [search, setSearch] = useState("");
-  const closeStation = () => { setOpen(null); void q.refetch(); };
+  const closeStation = () => { setOpen(null); void qc.invalidateQueries({ queryKey: [readOnly ? "public-systems" : "admin-systems"] }); };
   useBackLayer(adding || open !== null, () => { setAdding(false); if (open !== null) closeStation(); });
   useBackLayer(brandF !== null && open === null && !adding, () => setBrandF(null));
   const link = { pw, brand: form.brand, stationId: form.stationId, serial: form.serial };
@@ -39,7 +39,7 @@ export function MonitoringAdmin({ pw, readOnly = false }: { pw: string; readOnly
   });
   const del = useMutation({ mutationFn: (id: string) => remove({ data: { pw, id } }), onSuccess: () => { setOpen(null); void qc.invalidateQueries({ queryKey: ["admin-systems"] }); } });
   // Auto-sync SolisCloud and Deye Cloud stations every 3 minutes while this screen is open (owner removed the manual button).
-  useQuery({ queryKey: ["solis-autosync"], enabled: !readOnly, queryFn: async () => { const [r, rd] = await Promise.all([sync({ data: { pw } }), syncDeye({ data: { pw } })]); setSyncMsg(r.ok ? "" : r.error); if ((r.ok && r.added) || (rd.ok && rd.added)) void qc.invalidateQueries({ queryKey: ["admin-systems"] }); return r.ok; }, refetchInterval: 180_000 });
+  useQuery({ queryKey: ["solis-autosync"], enabled: !readOnly, queryFn: async () => { const [r, rd] = await Promise.all([sync({ data: { pw } }), syncDeye({ data: { pw } })]); setSyncMsg(r.ok ? "" : r.error); if ((r.ok && r.added) || (rd.ok && rd.added)) void qc.invalidateQueries({ queryKey: ["admin-systems"] }); return r.ok; }, refetchInterval: 180_000, staleTime: 170_000 });
   const d = q.data;
   const stateOf = (id: string, seen: string | null): Filter => d?.alerts.some((a) => a.system_id === id) ? "alert" : seen && Date.now() - Date.parse(seen) < 6 * 3.6e6 ? "ok" : "offline";
   const label: Record<Filter, string> = { all: "الكل", ok: "تعمل", alert: "تنبيه", offline: "غير متصلة" };

@@ -1,4 +1,6 @@
 # Roadmap
+- [ ] Restore the managed 15-minute station-reading schedule and verify its protected published callback.
+- [ ] Align station logos, status badges and measured-value columns consistently on mobile and desktop.
 - [x] Connect GitHub API in the newly moved workspace (23:29 request).
 - [ ] Connect n8n in the newly moved workspace (23:29 request) — waiting: user declined the connection card.
 - [x] Fetch and display Deye measured day/month/year/lifetime energy history, complete device readings, live battery/grid flow and provider alarms; 9 tests passed and real university station screens verified. Income/environment and battery kWh capacity remain unknown when not returned.

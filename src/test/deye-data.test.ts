@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { deyeDevice, deyeEnergy, deyeFlow, deyeHistoryChart } from "@/lib/telemetry/deye-data";
+import { deyeDeviceDay, deyeAlarm, deyeDevice, deyeEnergy, deyeFlow, deyeHistoryChart } from "@/lib/telemetry/deye-data";
 it("maps measured Deye discharge and grid import to shared flow directions", () => {
   expect(deyeFlow({ batteryPower: 6450, wirePower: -2200 })).toEqual({ batteryKw: -6.45, gridKw: -2.2 });
   expect(deyeFlow({ batteryPower: -1000, wirePower: 0 })).toEqual({ batteryKw: 1, gridKw: 0 });
@@ -19,4 +19,15 @@ it("retains every raw device measurement and maps state without inventing capaci
   expect(d.state).toBe(3); expect(d.powerKw).toBe(0); expect(d.battery?.kw).toBe(-6.45);
   expect(d.measurements).toHaveLength(4); expect(d.measurements?.[3]).toEqual({ key: "BatteryRatedCapacity", value: "245", unit: "AH" });
   expect(d.battery?.soc).toBeNull();
+});
+
+it("maps provider critical and resolved alarms without reopening them", () => {
+  expect(deyeAlarm({ alertCode: "7", alertName: "F56 BAT1_VoltLow_Fault", deviceSn: "2503230861", level: 2, alertStartTime: 1794795694, status: 0 })).toMatchObject({ code: "7", level: 3, open: false });
+  expect(deyeAlarm({ level: 1, status: 1 }).open).toBe(true);
+});
+
+it("uses only same-day measured inverter energy when station history lags", () => {
+ const d = deyeDevice({deviceSn: "1",deviceType: "INVERTER"}, {collectionTime: 1797030985, dataList:[{key:"PVDailyPowerGenerationActive",value:"0",unit:"kWh"},{key:"DailyConsumption",value:"13.7",unit:"kWh"}]});
+ expect(deyeDeviceDay([d], "2026-12-12")).toMatchObject({dayKwh:0,dayLoadKwh:13.7,dayBatDischargeKwh:null});
+ expect(deyeDeviceDay([d], "2026-12-13").dayLoadKwh).toBeNull();
 });

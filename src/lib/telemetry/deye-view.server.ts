@@ -1,6 +1,6 @@
 import { deyeOverview } from "./deye-display";
-import { deyeCall, deyeDevices, deyeHistory, deyeLocalDay } from "./deye.server";
-import { deyeEnergy, deyeFlow, deyeHistoryChart, deyeKw, deyeNum, type DeyeRecord } from "./deye-data";
+import { deyeAlarms, deyeCall, deyeDevices, deyeHistory, deyeLocalDay } from "./deye.server";
+import { deyeDeviceDay, deyeEnergy, deyeFlow, deyeHistoryChart, deyeKw, deyeNum, type DeyeRecord } from "./deye-data";
 import type { Range } from "./solis.server";
 
 /** Called only after stationView verifies access; return measured values, never estimates. */
@@ -10,7 +10,8 @@ export async function deyeView(systemId: string, stationId: string, part: "overv
     const { supabaseAdmin: db } = await import("@/lib/db.server");
     const { data, error } = await db.from("system_alerts").select("kind, detail, opened_at, resolved_at").eq("system_id", systemId).order("opened_at", { ascending: false }).limit(100);
     if (error) throw error;
-    return { ok: true as const, alarms: (data ?? []).map(a => ({ code: a.kind, msg: a.detail, device: "", level: a.kind === "fault" ? 3 : 1, at: a.opened_at, open: a.resolved_at == null })) };
+    const provider = await deyeAlarms(stationId);
+    return { ok: true as const, alarms: [...provider, ...(data ?? []).map(a => ({ code: a.kind, msg: a.detail, device: "", level: a.kind === "fault" ? 3 : 1, at: a.opened_at, open: a.resolved_at == null }))] };
   }
   if (part === "overview") {
     const [live, detail] = await Promise.all([deyeCall("/v1.0/station/latest", { stationId: Number(stationId) }), deyeCall("/v1.0/station/detail", { stationId: Number(stationId) })]);
@@ -24,7 +25,10 @@ export async function deyeView(systemId: string, stationId: string, part: "overv
     const o = deyeOverview({ ts: stamp == null ? "" : new Date(stamp * 1000).toISOString(), pvKw: deyeKw(live["generationPower"]), loadKw: deyeKw(live["consumptionPower"]), gridKw: deyeFlow(live).gridKw, soc: deyeNum(live["batterySOC"]), batteryV: null, dayPvKwh: null, faults: [] }, { name: String(station["name"] ?? ""), capacityKwp: deyeNum(station["installedCapacity"]) });
     const years = rows(3), devices = results[4]?.status === "fulfilled" ? results[4].value as Awaited<ReturnType<typeof deyeDevices>> : [];
     const generator = devices.filter(d => d.kind === "inverter").map(d => { const m = d.measurements?.find(m => m.key === "TotalGeneratorPower"); return m ? deyeKw(m.value) : null; });
-    return { ok: true as const, overview: { ...o, ...deyeEnergy(rows(0)?.find(r => Number(r["day"]) === Number(today.slice(8)))), ...deyeFlow(live),
+    const energy = deyeEnergy(rows(0)?.find(r => Number(r["day"]) === Number(today.slice(8))));
+    const fallback = deyeDeviceDay(devices, today);
+    for (const key of ["dayKwh", "dayLoadKwh", "dayBatChargeKwh", "dayBatDischargeKwh"] as const) energy[key] = energy[key] ?? fallback[key] ?? null;
+    return { ok: true as const, overview: { ...o, ...energy, ...deyeFlow(live),
       state: station["connectionStatus"] === "OFFLINE" ? 2 : o.state,
       address: String(station["locationAddress"] ?? ""), lat: deyeNum(station["locationLat"]), lng: deyeNum(station["locationLng"]), installDate: installed == null ? "" : new Date(installed * 1000).toISOString().slice(0, 10),
       monthKwh: deyeNum(rows(1)?.[0]?.["generationValue"]), yearKwh: deyeNum(rows(2)?.[0]?.["generationValue"]),

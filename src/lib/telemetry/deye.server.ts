@@ -1,7 +1,7 @@
 // Deye Cloud OpenAPI (developer.deyecloud.com, EMEA/APAC data center). The token is cached per server instance.
 import { createHash } from "node:crypto";
 import type { Reading } from "./types";
-import { deyeDevice, deyeFlow, deyeNum, deyeRows, type DeyeRecord } from "./deye-data";
+import { deyeAlarm, deyeDevice, deyeFlow, deyeNum, deyeRows, type DeyeRecord } from "./deye-data";
 
 const BASE = "https://eu1-developer.deyecloud.com";
 let token: { value: string; until: number } | null = null;
@@ -79,4 +79,10 @@ export async function deyeDevices(stationId: string) {
 }
 export function deyeLocalDay(timezone = "Asia/Aden") {
   return new Intl.DateTimeFormat("en-CA", { timeZone: timezone, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+}
+
+export async function deyeAlarms(stationId: string) {
+  const endTimestamp = Math.floor(Date.now() / 1000);
+  const d = await deyeCall("/v1.0/station/alertList", { stationId: Number(stationId), startTimestamp: endTimestamp - 30 * 86400, endTimestamp, page: 1, size: 100 });
+  return deyeRows(d["stationAlertItems"]).map(deyeAlarm);
 }

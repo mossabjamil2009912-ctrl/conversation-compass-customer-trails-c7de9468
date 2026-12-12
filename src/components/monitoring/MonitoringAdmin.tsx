@@ -24,11 +24,12 @@ export function MonitoringAdmin({ pw, readOnly = false }: { pw: string; readOnly
   const [syncMsg, setSyncMsg] = useState("");
   const publicList = useServerFn(publicSystems);
   const q = useQuery({ queryKey: [readOnly ? "public-systems" : "admin-systems"], queryFn: () => readOnly ? publicList() : list({ data: { pw } }), refetchInterval: 60_000 });
-  const [adding, setAdding] = useState(false), [open, setOpen] = useState<string | null>(null), [filter, setFilter] = useState<Filter>("all"), [brandF, setBrandF] = useState<Brand | "all">("all");
+  const [adding, setAdding] = useState(false), [open, setOpen] = useState<string | null>(null), [filter, setFilter] = useState<Filter>("all"), [brandF, setBrandF] = useState<Brand | null>(null);
   const [form, setForm] = useState({ name: "", phone: "", brand: "deye" as Brand, stationId: "", serial: "", expected: "", tariff: "" });
   const [msg, setMsg] = useState(""), [search, setSearch] = useState("");
   const closeStation = () => { setOpen(null); void q.refetch(); };
   useBackLayer(adding || open !== null, () => { setAdding(false); if (open !== null) closeStation(); });
+  useBackLayer(brandF !== null && open === null && !adding, () => setBrandF(null));
   const link = { pw, brand: form.brand, stationId: form.stationId, serial: form.serial };
   const tryIt = useMutation({ mutationFn: () => test({ data: link }), onSuccess: (r) => setMsg(r.ok ? `تم الاتصال ✓ — الإنتاج الآن ${stationText(r.reading.pvKw, "kW")}، البطارية ${r.reading.soc ?? "—"}٪` : `فشل الاتصال: ${r.error}`) });
   const keep = useMutation({
@@ -42,21 +43,23 @@ export function MonitoringAdmin({ pw, readOnly = false }: { pw: string; readOnly
   const d = q.data;
   const stateOf = (id: string, seen: string | null): Filter => d?.alerts.some((a) => a.system_id === id) ? "alert" : seen && Date.now() - Date.parse(seen) < 6 * 3.6e6 ? "ok" : "offline";
   const label: Record<Filter, string> = { all: "الكل", ok: "تعمل", alert: "تنبيه", offline: "غير متصلة" };
-  const rows = (d?.systems ?? []).filter((s) => (filter === "all" || stateOf(s.id, s.last_seen_at) === filter) && (brandF === "all" || s.brand === brandF) && (!search || `${s.customer_name} ${s.customer_phone} ${s.station_id}`.includes(search.trim()))).sort((a, b) => Number(stateOf(a.id, a.last_seen_at) === "offline") - Number(stateOf(b.id, b.last_seen_at) === "offline"));
-  const totalDay = measuredTotal((d?.systems ?? []).map(s => d?.latest.find(r => r.system_id === s.id)?.day_pv_kwh));
+  const rows = (d?.systems ?? []).filter((s) => (filter === "all" || stateOf(s.id, s.last_seen_at) === filter) && s.brand === brandF && (!search || `${s.customer_name} ${s.customer_phone} ${s.station_id}`.includes(search.trim()))).sort((a, b) => Number(stateOf(a.id, a.last_seen_at) === "offline") - Number(stateOf(b.id, b.last_seen_at) === "offline"));
+  const bs = (d?.systems ?? []).filter((s) => s.brand === brandF);
+  const totalDay = measuredTotal(bs.map(s => d?.latest.find(r => r.system_id === s.id)?.day_pv_kwh));
   const value = stationText;
   const sel = d?.systems.find((s) => s.id === open);
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setForm({ ...form, [k]: e.target.value });
   return <div dir="rtl" className="mx-auto grid w-full max-w-2xl gap-3 p-3">
-    <div className="flex flex-wrap items-center gap-2">
-      {!readOnly && <Button onClick={() => { setAdding(true); setMsg(""); }}>ربط منظومة عميل</Button>}
-    </div>
-    <div role="group" aria-label="الماركة" className="flex gap-1.5">
-      {(["solis", "deye"] as Brand[]).map((b) => { const on = brandF === b, n = (d?.systems ?? []).filter((s) => s.brand === b).length; return <Button variant="outline" key={b} type="button" aria-pressed={on} onClick={() => setBrandF(on ? "all" : b)} className={`station-${b} station-brand-filter h-auto gap-1.5 rounded-full px-3 py-1 text-xs font-bold`}><span dir="ltr">{b === "solis" ? "Solis" : "Deye"}</span><span className="station-brand-count rounded-full px-1.5 text-[10px]">{n}</span></Button>; })}
+    {brandF === null ? <div role="group" aria-label="الماركة" className="grid grid-cols-1 gap-4 py-6 sm:grid-cols-2">
+      {(["solis", "deye"] as Brand[]).map((b) => { const n = (d?.systems ?? []).filter((s) => s.brand === b).length; return <Button variant="outline" key={b} type="button" onClick={() => { setBrandF(b); setFilter("all"); setSearch(""); }} className={`station-${b} station-brand-filter !grid h-36 place-content-center gap-2 rounded-3xl border-2 shadow-md transition-transform active:scale-[0.98]`}><span dir="ltr" className="text-4xl font-extrabold tracking-wide">{b === "solis" ? "Solis" : "Deye"}</span><span className="station-brand-count mx-auto rounded-full px-3 py-0.5 text-sm font-bold">{n} محطة</span></Button>; })}
+    </div> : <>
+    <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-2">
+      <Button variant="ghost" type="button" onClick={() => setBrandF(null)}>→ رجوع</Button>
+      <span dir="ltr" className={`station-${brandF} station-brand-label text-end text-xl font-extrabold`}>{brandF === "solis" ? "Solis" : "Deye"}</span>
     </div>
     <Input aria-label="بحث" placeholder={readOnly ? "بحث باسم المحطة" : "بحث باسم المحطة أو الجوال"} value={search} onChange={(e) => setSearch(e.target.value)} />
     {d && <div className="grid grid-cols-5 gap-1.5 text-center">
-      {([["المحطات", d.systems.length, "all"], ["تعمل", d.systems.filter((s) => stateOf(s.id, s.last_seen_at) === "ok").length, "ok"], ["تنبيه", d.systems.filter((s) => stateOf(s.id, s.last_seen_at) === "alert").length, "alert"], ["متوقفة", d.systems.filter((s) => stateOf(s.id, s.last_seen_at) === "offline").length, "offline"]] as const).map(([l, n, k]) => <Button key={k} variant="outline" type="button" aria-pressed={filter === k} onClick={() => setFilter(k)} className={`grid h-auto gap-0 rounded-xl px-1 py-1 ${filter === k ? "border-primary" : "border-border"}`}><span className="text-[10px] font-normal text-muted-foreground">{l}</span><b className="text-xs">{n}</b></Button>)}
+      {([["المحطات", bs.length, "all"], ["تعمل", bs.filter((s) => stateOf(s.id, s.last_seen_at) === "ok").length, "ok"], ["تنبيه", bs.filter((s) => stateOf(s.id, s.last_seen_at) === "alert").length, "alert"], ["متوقفة", bs.filter((s) => stateOf(s.id, s.last_seen_at) === "offline").length, "offline"]] as const).map(([l, n, k]) => <Button key={k} variant="outline" type="button" aria-pressed={filter === k} onClick={() => setFilter(k)} className={`grid h-auto gap-0 rounded-xl px-1 py-1 ${filter === k ? "border-primary" : "border-border"}`}><span className="text-[10px] font-normal text-muted-foreground">{l}</span><b className="text-xs">{n}</b></Button>)}
       <div className="min-w-0 rounded-xl border border-border px-1 py-1.5"><p className="text-[11px] text-muted-foreground">إنتاج اليوم</p><b className="block break-words text-xs" dir="ltr">{value(totalDay, "kWh")}</b></div>
     </div>}
     {syncMsg && <p role="status" className="text-sm">{syncMsg}</p>}
@@ -69,6 +72,7 @@ export function MonitoringAdmin({ pw, readOnly = false }: { pw: string; readOnly
         </Button>
         {filter === "alert" && alerts.length > 0 && <div className="border-t border-border px-3 py-2 text-xs text-destructive">{alerts.map(a => <p key={a.id} className="break-words">{a.detail || a.kind}</p>)}</div>}
       </div>; })}
+    </>}
     {adding && <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-4 sm:items-center" onClick={() => setAdding(false)}>
       <div className="grid w-full max-w-sm gap-2 rounded-2xl bg-background p-4" onClick={(e) => e.stopPropagation()}>
         <h2 className="font-bold">ربط منظومة عميل</h2>

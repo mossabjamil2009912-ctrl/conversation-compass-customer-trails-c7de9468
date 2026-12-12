@@ -13,7 +13,14 @@ import { measuredTotal } from "./station/station-analytics";
 import { stationText } from "./station/station-units";
 import zhamranPhoto from "@/assets/zhamran-center-logo.jpg.asset.json";
 
-const STATION_PHOTOS: Record<string, string> = { "667af24a-6de6-4916-88fc-b1447798adec": zhamranPhoto.url };
+import emiratesPhoto from "@/assets/emirates-university-logo.png.asset.json";
+import tunticPhoto from "@/assets/tuntic-university-logo.png.asset.json";
+
+const STATION_PHOTOS: Record<string, string> = {
+  "667af24a-6de6-4916-88fc-b1447798adec": zhamranPhoto.url,
+  "ea7febec-befb-4674-abb2-4f882914a8ba": emiratesPhoto.url,
+  "e198637c-19cd-4a0b-88f5-c3fac7767338": tunticPhoto.url,
+};
 
 type Filter = "all" | "ok" | "alert" | "offline";
 
@@ -67,7 +74,7 @@ export function MonitoringAdmin({ pw, readOnly = false }: { pw: string; readOnly
       : rows.length === 0 ? <p className="text-sm text-muted-foreground">لا توجد منظومات مربوطة بعد</p>
       : rows.map((s) => { const st = stateOf(s.id, s.last_seen_at), r = d?.latest.find(x => x.system_id === s.id), alerts = (d?.alerts ?? []).filter(x => x.system_id === s.id); return <div key={s.id} className={`station-${s.brand} station-list-card overflow-hidden rounded-lg border border-border bg-card`}>
         <Button variant="ghost" onClick={() => setOpen(s.id)} className="!grid h-auto w-full gap-3 whitespace-normal rounded-none p-3 text-start">
-          <span className="flex w-full items-start justify-between gap-2"><span className="flex min-w-0 items-center gap-2">{STATION_PHOTOS[s.id] && <img src={STATION_PHOTOS[s.id]} alt="شعار ظمران سنتر" className="h-14 w-14 shrink-0 rounded-full border border-border object-contain" />}<span className="min-w-0"><span className="block break-words text-sm font-bold">{s.customer_name || s.customer_phone}</span><span className="block text-xs text-muted-foreground"><span className="station-brand-label font-bold">{s.brand === "deye" ? "Deye" : "Solis"}</span> · {s.station_id}</span></span></span><span className={`shrink-0 rounded-md px-2 py-1 text-[11px] ${st === "alert" ? "text-destructive bg-destructive/10" : st === "ok" ? "text-primary bg-primary/10" : "text-muted-foreground bg-muted"}`}>{label[st]}</span></span>
+          <span className="flex w-full items-start justify-between gap-2"><span className="flex min-w-0 items-center gap-2">{STATION_PHOTOS[s.id] && <img src={STATION_PHOTOS[s.id]} alt={`شعار ${s.customer_name || s.station_id}`} width={56} height={56} className="h-14 w-14 shrink-0 rounded-full border border-border object-contain" />}<span className="min-w-0"><span className="block break-words text-sm font-bold">{s.customer_name || s.customer_phone}</span><span className="block text-xs text-muted-foreground"><span className="station-brand-label font-bold">{s.brand === "deye" ? "Deye" : "Solis"}</span> · {s.station_id}</span></span></span><span className={`shrink-0 rounded-md px-2 py-1 text-[11px] ${st === "alert" ? "text-destructive bg-destructive/10" : st === "ok" ? "text-primary bg-primary/10" : "text-muted-foreground bg-muted"}`}>{label[st]}</span></span>
           <span className="grid w-full grid-cols-3 gap-2 border-t border-border pt-3">{[["إنتاج اليوم", value(r?.day_pv_kwh, "kWh")], ["التوليد اللحظي", value(r?.pv_kw, "kW")], ["شحن البطارية", value(r?.soc, "%")]].map(([l, v]) => <span key={l} className="min-w-0"><span className="block text-[11px] font-normal text-muted-foreground">{l}</span><b className="block text-sm" dir="ltr">{v}</b></span>)}</span>
         </Button>
         {filter === "alert" && alerts.length > 0 && <div className="border-t border-border px-3 py-2 text-xs text-destructive">{alerts.map(a => <p key={a.id} className="break-words">{a.detail || a.kind}</p>)}</div>}
@@ -91,7 +98,7 @@ export function MonitoringAdmin({ pw, readOnly = false }: { pw: string; readOnly
     </div>}
     {sel && d && <div className="fixed inset-0 z-50 overflow-y-auto bg-background p-4">
       <div className="mx-auto grid max-w-2xl gap-3">
-        <div className="flex items-center justify-between gap-2"><div className="flex min-w-0 items-center gap-2">{STATION_PHOTOS[sel.id] && <img src={STATION_PHOTOS[sel.id]} alt="شعار ظمران سنتر" className="h-16 w-16 shrink-0 rounded-lg border border-border object-contain" />}<h2 className="min-w-0 break-words font-bold">{sel.customer_name || sel.customer_phone}</h2></div><Button variant="ghost" className="shrink-0" onClick={closeStation}>إغلاق</Button></div>
+        <div className="flex items-center justify-between gap-2"><div className="flex min-w-0 items-center gap-2">{STATION_PHOTOS[sel.id] && <img src={STATION_PHOTOS[sel.id]} alt={`شعار ${sel.customer_name || sel.station_id}`} width={64} height={64} className="h-16 w-16 shrink-0 rounded-lg border border-border object-contain" />}<h2 className="min-w-0 break-words font-bold">{sel.customer_name || sel.customer_phone}</h2></div><Button variant="ghost" className="shrink-0" onClick={closeStation}>إغلاق</Button></div>
         <StationView brand={sel.brand === "deye" ? "deye" : "solis"} systemId={sel.id} pw={pw} publicRead={readOnly} name={sel.customer_name || sel.station_id} customer={sel.customer_phone || undefined} tariff={Number(sel.tariff_per_kwh)} expectedDaily={sel.expected_daily_kwh == null ? null : Number(sel.expected_daily_kwh)} />
         {!readOnly && <StationCustomerLink key={sel.id} pw={pw} system={sel} onSaved={() => { void q.refetch(); }} />}
         {!readOnly && <Button variant="destructive" onClick={() => { if (confirm("إلغاء ربط هذه المنظومة؟")) del.mutate(sel.id); }}>إلغاء الربط</Button>}

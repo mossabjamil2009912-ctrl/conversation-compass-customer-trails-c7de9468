@@ -15,11 +15,15 @@ import zhamranPhoto from "@/assets/zhamran-center-logo.jpg.asset.json";
 
 import emiratesPhoto from "@/assets/emirates-university-logo.png.asset.json";
 import tunticPhoto from "@/assets/tuntic-university-logo.png.asset.json";
+import aljabaliPhoto from "@/assets/aljabali-plastics-logo.png.asset.json";
+import oceanPhoto from "@/assets/ocean-gas-logo.png.asset.json";
 
 const STATION_PHOTOS: Record<string, string> = {
   "667af24a-6de6-4916-88fc-b1447798adec": zhamranPhoto.url,
   "ea7febec-befb-4674-abb2-4f882914a8ba": emiratesPhoto.url,
   "e198637c-19cd-4a0b-88f5-c3fac7767338": tunticPhoto.url,
+  "df2c1e48-7b02-4b2d-9505-0bc5c0ee9aeb": aljabaliPhoto.url,
+  "6d1e5153-6719-4404-9b0d-1380e50c861a": oceanPhoto.url,
 };
 
 type Filter = "all" | "ok" | "alert" | "offline";

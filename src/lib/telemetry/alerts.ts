@@ -41,3 +41,6 @@ export function activeAlerts(i: AlertInput): Map<AlertKind, string> {
 
 /** Battery counts as empty at this charge level. */
 export const EMPTY_SOC = 20;
+
+/** Red alerts stop the system and notify the customer; the rest are orange, informational only. */
+export const isCriticalAlert = (kind: string) => kind === "fault" || kind === "offline";

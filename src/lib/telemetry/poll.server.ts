@@ -58,7 +58,7 @@ async function syncAlerts(s: Sys, want: Map<AlertKind, string>) {
     const { data: inserted, error } = await db.from("system_alerts").insert({ system_id: s.id, kind, detail }).select("id").single();
     if (error || !inserted) continue;
     await queueCriticalSms(s, kind, inserted.id);
-    if (kind === "fault" || kind === "low_output") await notifyCustomer(s, kind, detail);
+    if (kind === "fault") await notifyCustomer(s, kind, detail);
   }
 }
 

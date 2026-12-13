@@ -21,20 +21,20 @@ it("password-free entry uses only public readings even when staff data is cached
  expect(api.mutation).not.toHaveBeenCalled();
  client.clear();
 });
-it("keeps returned order but moves offline stations last", async () => {
+it("main list shows only working stations; stopped and red ones live in their own lists", async () => {
  const system = (id: string, last_seen_at: string | null) => ({ id, last_seen_at, customer_name: id, customer_phone: "", brand: "solis", station_id: id });
  api.public.mockResolvedValue({
-  systems: [system("healthy-first", new Date().toISOString()), system("offline-second", null), system("fault-third", null)],
-  latest: [], days: [], alerts: [{ id: "fault", system_id: "fault-third", kind: "fault", detail: "" }],
+  systems: [system("healthy-first", new Date().toISOString()), system("offline-second", null), system("fault-third", null), system("orange-fourth", new Date().toISOString())],
+  latest: [], days: [], alerts: [{ id: "fault", system_id: "fault-third", kind: "fault", detail: "" }, { id: "low", system_id: "orange-fourth", kind: "low_output", detail: "" }],
  });
  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
  render(<QueryClientProvider client={client}><MonitoringAdmin pw="" readOnly /></QueryClientProvider>); fireEvent.click(await screen.findByRole("button", { name: /Solis/ }));
- const stationOrder = () => screen.getAllByRole("button").filter(b => /healthy-first|offline-second|fault-third/.test(b.textContent ?? "")).map(b => b.textContent?.match(/healthy-first|offline-second|fault-third/)?.[0]);
- await waitFor(() => expect(stationOrder()).toEqual(["healthy-first", "fault-third", "offline-second"]));
+ const stationOrder = () => screen.getAllByRole("button").filter(b => /healthy-first|offline-second|fault-third|orange-fourth/.test(b.textContent ?? "")).map(b => b.textContent?.match(/healthy-first|offline-second|fault-third|orange-fourth/)?.[0]);
+ await waitFor(() => expect(stationOrder()).toEqual(["healthy-first", "orange-fourth"]));
  fireEvent.click(screen.getByRole("button", { name: /متوقفة/ }));
  expect(stationOrder()).toEqual(["offline-second"]);
- fireEvent.click(screen.getByRole("button", { name: /المحطات/ }));
- expect(stationOrder()).toEqual(["healthy-first", "fault-third", "offline-second"]);
+ fireEvent.click(screen.getByRole("button", { name: /^تنبيه/ }));
+ expect(stationOrder()).toEqual(["fault-third"]);
  client.clear();
 });
 it("shows failure details only under the alert filter", async () => {

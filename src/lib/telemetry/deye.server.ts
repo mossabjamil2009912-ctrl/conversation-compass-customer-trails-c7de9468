@@ -110,9 +110,20 @@ export async function deyeReading(stationId: string): Promise<Reading> {
     gridKw: deyeFlow(d).gridKw,
     soc: num(d["batterySOC"] ?? d["batterySoc"]),
     batteryV: null,
-    dayPvKwh: null,
+    dayPvKwh: await deyeTodayKwh(stationId),
     faults: [],
   };
+}
+
+/** Today's measured generation (kWh) from the daily history, in Yemen local date; null when Deye has none. */
+async function deyeTodayKwh(stationId: string): Promise<number | null> {
+  try {
+    const local = new Date(Date.now() + 3 * 3600e3);
+    const f = (x: Date) => x.toISOString().slice(0, 10);
+    const rows = await deyeHistory(stationId, 2, f(new Date(local.getTime() - 86400e3)), f(new Date(local.getTime() + 86400e3)));
+    const r = rows.find((x) => num(x["year"]) === local.getUTCFullYear() && num(x["month"]) === local.getUTCMonth() + 1 && num(x["day"]) === local.getUTCDate());
+    return r ? num(r["generationValue"]) : null;
+  } catch { return null; }
 }
 
 

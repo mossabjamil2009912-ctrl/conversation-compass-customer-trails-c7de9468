@@ -1,3 +1,4 @@
 - `export-data.mjs` writes the full data snapshot to `data/backup/*.json` (+ `_schema.json`); re-run before handoff so a GitHub import restores the latest data.
 - `import-data.mjs` restores `data/backup/*.json` (upsert, parents first) after importing the repo into a new project.
 - `import-storage.mjs` re-uploads cloud storage files mirrored (manually, on request) in `data/storage/<bucket>/` + `manifest.json`; the daily job covers tables only since scheduled requests get cut off.
+- Private storage backups stay in `data/storage`, never public assets; recursively export into temporary staging and verify size/SHA-256 before copying or restoring. Why: preserve original paths without disclosing private attachments or accepting incomplete backups.

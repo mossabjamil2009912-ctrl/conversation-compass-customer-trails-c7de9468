@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Mirror all currently accessible private storage files and verify restoration manifest; keep missing files from previous source workspaces explicitly unresolved.
 - [x] Restore the managed 15-minute station-reading schedule; active schedule verified, published callback rejects anonymous requests and reads all 5 systems successfully with managed authentication. First timed run not observed.
 - [x] Align station logos, status badges and measured-value columns; verified on 384px and 1280px with four connected Deye stations, no overflow; 5 monitoring tests passed.
 - [x] Connect GitHub API in the newly moved workspace (23:29 request).

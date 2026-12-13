@@ -19,12 +19,12 @@ import tunticPhoto from "@/assets/tuntic-university-logo.png.asset.json";
 import aljabaliPhoto from "@/assets/aljabali-plastics-logo.png.asset.json";
 import oceanPhoto from "@/assets/ocean-gas-logo.png.asset.json";
 import nasserPhoto from "@/assets/alnasser-university-logo.png.asset.json";
+import actesWhite from "@/assets/actes-logo-white.png";
 
-/** Stations without a logo get a brand-coloured circle (Deye blue, Solis orange) with the name initial. */
-const stationInitial = (n: string) => (n.replace(/[^\p{L}\p{N}]/gu, "")[0] ?? "?").toUpperCase();
+/** Stations without a logo get the ACTES logo inside a brand-coloured circle (Deye blue, Solis orange). */
 const StationMark = ({ id, name, brand, size }: { id: string; name: string; brand: string; size: "sm" | "lg" }) => STATION_PHOTOS[id]
   ? <img src={STATION_PHOTOS[id]} alt={`شعار ${name}`} width={size === "sm" ? 56 : 64} height={size === "sm" ? 56 : 64} className={`${size === "sm" ? "h-14 w-14 rounded-full" : "h-16 w-16 rounded-lg"} shrink-0 border border-border object-contain`} />
-  : <span aria-hidden className={`${size === "sm" ? "h-14 w-14 rounded-full text-2xl" : "h-16 w-16 rounded-lg text-3xl"} flex shrink-0 items-center justify-center font-bold text-white ${brand === "deye" ? "bg-blue-600" : "bg-orange-500"}`}>{stationInitial(name)}</span>;
+  : <span aria-hidden className={`${size === "sm" ? "h-14 w-14 rounded-full text-2xl" : "h-16 w-16 rounded-lg text-3xl"} flex shrink-0 items-center justify-center ${brand === "deye" ? "bg-blue-600" : "bg-orange-500"}`}><img src={actesWhite} alt="" className="h-3/5 w-3/5 object-contain" /></span>;
 
 const STATION_PHOTOS: Record<string, string> = {
   "667af24a-6de6-4916-88fc-b1447798adec": zhamranPhoto.url,

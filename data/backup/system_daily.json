@@ -19,5 +19,159 @@
   "pv_kwh": 688.7,
   "expected_kwh": 2500,
   "empty_at": null
+ },
+ {
+  "system_id": "667af24a-6de6-4916-88fc-b1447798adec",
+  "day": "2026-12-12",
+  "pv_kwh": 0,
+  "expected_kwh": 2500,
+  "empty_at": null
+ },
+ {
+  "system_id": "28000dc9-f040-43c3-9bde-06a42d7e41a4",
+  "day": "2026-12-13",
+  "pv_kwh": 118,
+  "expected_kwh": 175000,
+  "empty_at": null
+ },
+ {
+  "system_id": "3788fbb6-1f51-4afb-8067-b39ffd9787d4",
+  "day": "2026-12-13",
+  "pv_kwh": 49,
+  "expected_kwh": 150000,
+  "empty_at": null
+ },
+ {
+  "system_id": "c8ce2e19-b888-4efa-a6b3-bf9298f286e3",
+  "day": "2026-12-13",
+  "pv_kwh": 20.3,
+  "expected_kwh": 36,
+  "empty_at": null
+ },
+ {
+  "system_id": "60a0c4c3-dfb4-4360-8a8d-48f2739972cc",
+  "day": "2026-12-13",
+  "pv_kwh": 335.8,
+  "expected_kwh": 1080,
+  "empty_at": null
+ },
+ {
+  "system_id": "df2c1e48-7b02-4b2d-9505-0bc5c0ee9aeb",
+  "day": "2026-12-13",
+  "pv_kwh": 834.9,
+  "expected_kwh": 750,
+  "empty_at": null
+ },
+ {
+  "system_id": "d14c9022-8057-4d08-972a-d14021d755d2",
+  "day": "2026-11-08",
+  "pv_kwh": 0,
+  "expected_kwh": 720,
+  "empty_at": null
+ },
+ {
+  "system_id": "19112bda-d051-4b8a-8bb3-8bc51d5b01e9",
+  "day": "2026-12-13",
+  "pv_kwh": 323.5,
+  "expected_kwh": 400,
+  "empty_at": null
+ },
+ {
+  "system_id": "ba39dc52-4afa-4679-a4e0-424ade66f0db",
+  "day": "2026-12-13",
+  "pv_kwh": 218,
+  "expected_kwh": 453,
+  "empty_at": null
+ },
+ {
+  "system_id": "a2bececb-07de-489d-93b7-888ff6520eea",
+  "day": "2026-12-13",
+  "pv_kwh": 177.5,
+  "expected_kwh": 245,
+  "empty_at": null
+ },
+ {
+  "system_id": "667af24a-6de6-4916-88fc-b1447798adec",
+  "day": "2026-12-13",
+  "pv_kwh": 1902,
+  "expected_kwh": 2500,
+  "empty_at": null
+ },
+ {
+  "system_id": "ae016e81-960a-4d2a-b6be-98b67048e582",
+  "day": "2026-12-13",
+  "pv_kwh": 4.1,
+  "expected_kwh": 20,
+  "empty_at": null
+ },
+ {
+  "system_id": "140ca758-7d55-497d-9101-d13857710387",
+  "day": "2026-12-13",
+  "pv_kwh": 440,
+  "expected_kwh": 450,
+  "empty_at": null
+ },
+ {
+  "system_id": "7e6e8b77-bfc6-423c-a7f4-b84629d734cb",
+  "day": "2026-12-13",
+  "pv_kwh": 63.8,
+  "expected_kwh": 105,
+  "empty_at": null
+ },
+ {
+  "system_id": "cb7f9aa6-2d87-4f36-9a82-beb694bf5bfe",
+  "day": "2026-12-13",
+  "pv_kwh": 38.1,
+  "expected_kwh": 1527,
+  "empty_at": null
+ },
+ {
+  "system_id": "618be1ce-2ac5-4665-aa22-e3193ae48dbc",
+  "day": "2026-12-13",
+  "pv_kwh": 772.7,
+  "expected_kwh": 1200,
+  "empty_at": null
+ },
+ {
+  "system_id": "102804ae-1d22-4953-bd5d-b2a4ab20d969",
+  "day": "2026-12-13",
+  "pv_kwh": 134.5,
+  "expected_kwh": 110,
+  "empty_at": null
+ },
+ {
+  "system_id": "ea7febec-befb-4674-abb2-4f882914a8ba",
+  "day": "2026-12-13",
+  "pv_kwh": 509.4,
+  "expected_kwh": 640,
+  "empty_at": null
+ },
+ {
+  "system_id": "6d1e5153-6719-4404-9b0d-1380e50c861a",
+  "day": "2026-12-13",
+  "pv_kwh": 120,
+  "expected_kwh": 300,
+  "empty_at": null
+ },
+ {
+  "system_id": "e198637c-19cd-4a0b-88f5-c3fac7767338",
+  "day": "2026-12-13",
+  "pv_kwh": 164,
+  "expected_kwh": 175,
+  "empty_at": null
+ },
+ {
+  "system_id": "0ec52ee8-7fdb-4695-9129-8f8df2b10467",
+  "day": "2026-12-13",
+  "pv_kwh": 1320,
+  "expected_kwh": 1485,
+  "empty_at": null
+ },
+ {
+  "system_id": "0f9486fe-ce8b-4829-b66b-0c516dcd4151",
+  "day": "2026-12-13",
+  "pv_kwh": 217,
+  "expected_kwh": 240,
+  "empty_at": null
  }
 ]

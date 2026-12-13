@@ -43,4 +43,5 @@
 
 - [x] Import latest storage ZIP: restore 12 unique private files, skip one duplicate, import 15 study SMS rows without scheduling historical messages; verify downloaded bytes and open Fidus Pro PDF in UI.
 - [ ] Finish supplied storage linking — 5 PDFs need original folder paths; remaining catalog PDFs/covers and study-files need source exports.
-- [ ] شعارات باقي المحطات: تُستخدم دائرة زرقاء (دايا) / برتقالية (سوليس) حتى يرسل المالك الشعارات
+- [ ] شعارات باقي المحطات: شعار أكتس داخل دائرة زرقاء (دايا) / برتقالية (سوليس) حتى يرسل المالك الشعارات
+- [x] Save everything to GitHub: fresh data backup + full conversation context file so an import can continue from here

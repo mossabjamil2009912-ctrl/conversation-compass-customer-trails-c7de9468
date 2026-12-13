@@ -1,5 +1,5 @@
 {
- "exported_at": "2026-12-11T09:13:25.567Z",
+ "exported_at": "2026-12-13T18:00:26.535Z",
  "rows": {
   "app_settings": 6,
   "bot_texts": 26,
@@ -28,10 +28,10 @@
   "study_sms": 15,
   "customer_push_tokens": 0,
   "support_devices": 0,
-  "monitored_systems": 3,
-  "system_alerts": 3,
-  "system_daily": 3,
-  "system_readings": 16,
+  "monitored_systems": 27,
+  "system_alerts": 6,
+  "system_daily": 25,
+  "system_readings": 354,
   "station_reports": 0,
   "station_sms": 0
  }
